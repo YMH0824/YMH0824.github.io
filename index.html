@@ -426,7 +426,68 @@
         <span class="eyebrow">PROJECTS</span>
         <h2 data-en="What we've made">직접 만든 것들</h2>
         <p data-en="Hover over a card (or tap Preview) to see it in action. New games are on the way.">카드에 마우스를 올리면(폰은 미리보기) 플레이 화면이 나와요. 새 게임도 곧 나와요.</p>      </div>
-      <div class="games" id="gameList"></div>
+      <!-- 검색 로봇용 한국어 사본: 자바스크립트를 안 읽는 로봇도 내용을 보게 render() 결과를 미리 넣어 둠. 화면에서는 render()가 바로 덮어쓴다. GAMES·CONTENTS·FAQ 배열을 바꾸면 이 사본도 같이 갱신. -->
+      <div class="games" id="gameList">
+    <article class="game reveal in">
+      <img class="gi" src="images/games/dotzombies.webp" alt="도트 좀비: 10분 생존 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🧟</div>'">
+      <div><span class="badge live">출시</span> <span class="vtag">▶ 플레이 영상</span><h3>도트 좀비: 10분 생존</h3>
+        <div class="genre"><b>GAME</b> · 픽셀 생존 액션 · Android</div><p>헬기에서 좀비 속으로 낙하! 무기를 합체하며 10분을 버티는 도트 생존 액션.</p>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.dotzombies" target="_blank" rel="noopener">▶ Google Play에서 보기</a><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        
+        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/dotzombies_ko_poster.jpg"><source src="videos/dotzombies_ko.mp4" type="video/mp4"></video></div>
+        <details class="gmore"><summary>자세히 보기</summary>
+          <ul><li>헬기에서 낙하해 몰려오는 좀비를 상대하는 생존 액션</li><li>같은 무기를 합체해 더 강한 무기로</li><li>Google Play 게임즈 로그인 시 진행 기록 클라우드 저장</li></ul>
+          <a class="plink" href="privacy/dotzombies.html">이 게임의 개인정보처리방침 →</a>
+        </details></div>
+    </article>
+    <article class="game reveal in">
+      <img class="gi" src="images/games/hanjan.webp" alt="A Glass of Time: Bartender 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🍸</div>'">
+      <div><span class="badge live">해외 출시</span> <span class="vtag">▶ 플레이 영상</span><h3>A Glass of Time: Bartender</h3>
+        <div class="genre"><b>GAME</b> · 픽셀 바텐더 타이쿤 · Android</div><p>주문을 받고, 따르고, 흔들고, 내어 주세요. 픽셀 아트 바텐더 타이쿤.</p>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.hanjan" target="_blank" rel="noopener">▶ Google Play에서 보기</a><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        <p class="gnote">국내 Google Play에는 출시되지 않았어요. 해외 스토어에서만 받을 수 있어요.</p>
+        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/hanjan_ko_poster.jpg"><source src="videos/hanjan_ko.mp4" type="video/mp4"></video></div>
+        <details class="gmore"><summary>자세히 보기</summary>
+          
+          <a class="plink" href="privacy/hanjan.html">이 게임의 개인정보처리방침 →</a>
+        </details></div>
+    </article>
+    <article class="game reveal in">
+      <img class="gi" src="images/games/threestarguard.webp" alt="별 셋 수비대 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⭐</div>'">
+      <div><span class="badge soon">출시 예정</span> <span class="vtag">▶ 플레이 영상</span><h3>별 셋 수비대</h3>
+        <div class="genre"><b>GAME</b> · 전략 디펜스 · Android</div><p>귀여운 영웅을 모아 합치고 배치해 몰려오는 몬스터를 막는 전략 디펜스 게임!</p>
+        <div class="stores"><span>곧 출시</span><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        
+        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/threestarguard_ko_poster.jpg"><source src="videos/threestarguard_ko.mp4" type="video/mp4"></video></div>
+        <details class="gmore"><summary>자세히 보기</summary>
+          <ul><li>같은 영웅 셋을 합쳐 ★2, ★3으로 승급</li><li>원소·직업 시너지로 나만의 덱 완성</li><li>10개 챕터 100 스테이지, 무한 모드와 일일 도전</li></ul>
+          <a class="plink" href="privacy/threestarguard.html">이 게임의 개인정보처리방침 →</a>
+        </details></div>
+    </article>
+    <article class="game reveal in">
+      <img class="gi" src="images/games/linemercs.webp" alt="한 줄 용병단 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⚔️</div>'">
+      <div><span class="badge soon">출시 예정</span> <span class="vtag">▶ 플레이 영상</span><h3>한 줄 용병단</h3>
+        <div class="genre"><b>GAME</b> · 전략 자동 전투 로그라이트 · Android</div><p>용병을 한 줄로 세우고 순서를 바꿔 싸우는 전략 자동 전투 로그라이트!</p>
+        <div class="stores"><span>곧 출시</span><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        
+        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/linemercs_ko_poster.jpg"><source src="videos/linemercs_ko.mp4" type="video/mp4"></video></div>
+        <details class="gmore"><summary>자세히 보기</summary>
+          <ul><li>10종 용병, 1~4번 자리마다 다른 기술</li><li>전투 중 카드를 끌어 자리 바꾸기</li><li>12개 지역 41장, 매 판 달라지는 유물과 던전</li></ul>
+          <a class="plink" href="privacy/linemercs.html">이 게임의 개인정보처리방침 →</a>
+        </details></div>
+    </article>
+    <article class="game reveal in">
+      <img class="gi" src="images/games/shattermine.webp" alt="와장창 광산: 돌 깨기 키우기 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⛏️</div>'">
+      <div><span class="badge dev">개발 중</span><h3>와장창 광산: 돌 깨기 키우기</h3>
+        <div class="genre"><b>GAME</b> · 캐주얼 채굴 성장 · Android</div><p>돌을 두드려 와장창! 캔 자원으로 곡괭이와 스킬을 키워 더 깊이 내려가는 돌 깨기 성장 게임.</p>
+        <div class="stores"><span>곧 출시</span></div>
+        
+        
+        <details class="gmore"><summary>자세히 보기</summary>
+          <ul><li>탭하거나 문질러 돌 깨기, 약점을 맞히면 콤보와 피버</li><li>225칸 스킬 트리와 곡괭이 8종으로 성장</li><li>환생과 유물 강화로 더 깊은 광산에 도전</li></ul>
+          <a class="plink" href="privacy/shattermine.html">이 게임의 개인정보처리방침 →</a>
+        </details></div>
+    </article></div>
     </div>
   </section>
 
@@ -456,7 +517,7 @@
           <li><b>04</b><h4 data-en="Launch &amp; care">출시 · 운영</h4><p data-en="Release on the stores, then keep improving with feedback.">스토어에 내놓고, 의견을 들으며 계속 다듬어요.</p></li>
         </ol>
       </div>
-      <div class="extras reveal" id="extras"><span class="xlabel" data-en="Also made">그 밖에 만든 것</span><ul id="contentList"></ul></div>
+      <div class="extras reveal" id="extras"><span class="xlabel" data-en="Also made">그 밖에 만든 것</span><ul id="contentList"><li><a href="https://search.kyobobook.co.kr/search?keyword=%ED%99%88%20%EC%B9%B5%ED%85%8C%EC%9D%BC%20%ED%95%9C%20%EC%9E%94%EC%9D%98%20%EC%8B%9C%EA%B0%84" target="_blank" rel="noopener" title="집에서 쉽게 만드는 칵테일 이야기. 조주기능사가 알려주는 홈 바 입문서."><img src="images/books/home-cocktail.webp" alt="" loading="lazy">홈 칵테일, 한 잔의 시간</a></li><li><a href="https://search.kyobobook.co.kr/search?keyword=%EC%95%84...%20%EB%B6%84%EB%AA%85%20%EC%96%B4%EC%A0%9C%EB%8A%94%20%EB%90%90%EB%8A%94%EB%8D%B0" target="_blank" rel="noopener" title="하드웨어 개발자의 웃픈 일상을 담은 글 모음. 개발자라면 무릎을 칠 100편."><img src="images/books/it-worked-yesterday.webp" alt="" loading="lazy">아... 분명 어제는 됐는데</a></li><li><a href="https://creators.ogq.me/share/sticker/65de3d8903fd5" target="_blank" rel="noopener" title="하드웨어 개발자의 하루를 담은 OGQ 스티커."><i aria-hidden="true">💬</i>하드웨어 개발자 일상</a></li></ul></div>
     </div>
   </section>
 
@@ -468,7 +529,7 @@
           <span class="eyebrow">SUPPORT</span>
           <h2 data-en="FAQ">자주 묻는 질문</h2>
         </div>
-        <div class="faq reveal" id="faq"></div>
+        <div class="faq reveal" id="faq"><details><summary>게임 데이터는 어디에 저장되나요?</summary><p>게임마다 달라요. 「도트 좀비」는 Google Play 게임즈에 로그인하면 진행 기록이 구글 계정(클라우드)에도 저장돼서, 폰을 바꾸거나 다시 설치해도 같은 계정으로 이어서 할 수 있어요. 「A Glass of Time」은 진행 기록이 기기에만 저장되어 앱을 삭제하면 함께 지워져요.</p></details><details><summary>휴대폰을 바꿨는데 데이터가 안 보여요.</summary><p>「도트 좀비」는 새 기기에서 이전과 같은 구글 계정으로 Google Play 게임즈에 로그인했는지 확인해 주세요. 광고 제거 구매도 같은 계정이면 자동으로 복원돼요. 그래도 안 되면 게임 이름과 구글 계정 이메일을 적어 문의해 주세요.</p></details><details><summary>결제했는데 아이템이 들어오지 않았어요.</summary><p>게임을 완전히 종료한 뒤 다시 실행해 보세요. 그래도 안 되면 결제 영수증(주문 번호)과 함께 이메일로 문의해 주세요.</p></details><details><summary>버그는 어떻게 제보하나요?</summary><p>게임 이름, 기기 모델, 발생 상황을 적어 이메일로 보내주세요. 스크린샷이나 영상이 있으면 더 빨리 고칠 수 있어요.</p></details><details><summary>제휴나 협업은 어떻게 제안하나요?</summary><p>게임·콘텐츠 협업, 광고·마케팅 제휴 등 제안은 contact@dyodyodyo.com으로 보내 주세요. 회사(또는 이름), 제안 내용, 희망 일정을 함께 적어 주시면 검토 후 영업일 기준 2~3일 안에 답변드려요.</p></details><details><summary>개발 관련 문의도 받나요?</summary><p>게임, 앱, 하드웨어 개발과 관련된 문의도 이메일로 받고 있어요. 원하는 내용과 일정을 적어 보내 주시면 진행할 수 있는지 검토해 답변드려요.</p></details></div>
       </div>
       <aside class="contact reveal">
         <img src="images/cat.png" alt="" width="700" height="461" loading="lazy">
