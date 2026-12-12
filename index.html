@@ -119,6 +119,17 @@
     .nav{padding:0 16px}
     .nav .brand{font-size:18px;gap:8px}
     .menu{left:16px;right:16px}
+    /* 320 폭: 줄바꿈이 안 되는 이메일 버튼(최소 257px)+문의 박스 좌우 여백 28px이 본문 폭(276px)을 넘어 페이지 전체가 가로로 넘쳤음.
+       359px 이하에서만 적용해 360 이상 화면은 그대로 둔다. */
+    @media (max-width:359px){
+      .wrap{padding:0 16px}
+      .support .contact{padding:30px 18px 22px}
+      .contact .clist a{padding:13px 12px;gap:10px}
+      /* 넘침이 사라지면 헤더도 320 폭에 맞춰 좁아져, 영어 모드 '한국어' 버튼과 로고가 다시 붙음 → 로고 그림·간격·버튼 좌우 여백을 조금 줄임 */
+      .nav .brand{font-size:17px;gap:6px}
+      .nav .brand img{width:34px;height:34px}
+      .nav .lang{padding:9px 11px}
+    }
   }
 
   /* ---------- Buttons ---------- */
