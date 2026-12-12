@@ -114,6 +114,12 @@
     @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
     .burger{display:block}
   }
+  /* 좁은 폰(360 등): 영어 모드의 '한국어' 버튼이 더 넓어 로고 글자와 겹치므로 로고 글자·간격을 줄임 */
+  @media (max-width:400px){
+    .nav{padding:0 16px}
+    .nav .brand{font-size:18px;gap:8px}
+    .menu{left:16px;right:16px}
+  }
 
   /* ---------- Buttons ---------- */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:17px;padding:14px 26px;min-height:52px;border-radius:999px;border:2px solid var(--navy);box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s,background .15s}
