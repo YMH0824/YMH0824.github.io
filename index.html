@@ -231,10 +231,6 @@
   .stores a,.stores span{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;padding:10px 16px;min-height:44px;border-radius:999px;border:2px solid var(--navy);color:var(--navy);background:var(--yellow)}
   .stores a:hover{background:var(--navy);color:#fff}
   .stores span{background:var(--bg);color:var(--muted);border-color:var(--line);border-style:dashed}
-  .vtag{display:inline-flex;align-items:center;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--yellow);margin:0 0 8px 4px;vertical-align:top}
-  .sndbtn{margin-top:14px;font-weight:800;font-size:15px;padding:9px 16px;min-height:44px;border-radius:999px;border:2px solid var(--yellow);background:transparent;color:#fff;cursor:pointer}
-  .sndbtn:hover{background:rgba(255,212,59,.12)}
-  .sndbtn[aria-pressed="true"]{background:var(--yellow);color:var(--navy)}
   .game p.gnote{font-size:14px;color:var(--muted);margin:10px 0 0}
   .gmore{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:10px}
   .gmore summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:var(--navy);min-height:36px}
@@ -248,28 +244,6 @@
   .gmore .plink{display:inline-block;font-weight:800;font-size:14.5px;color:var(--navy);border-bottom:3px solid var(--yellow);padding:4px 0}
   .gmore .plink:hover{border-color:var(--navy)}
 
-  /* 미리보기 (마우스를 올리면 뜸, 터치 화면은 버튼으로 펼침) */
-  .game,.ct{position:relative}
-  .game.pv-show,.ct.pv-show{z-index:5}
-  .pv{position:absolute;z-index:6;overflow:hidden;background:var(--navy);border:3px solid #000;box-shadow:0 8px 0 rgba(0,0,0,.3);opacity:0;transform:translateY(12px) scale(.94);transform-origin:bottom center;transition:opacity .2s,transform .2s;pointer-events:none}
-  .pv-game{right:18px;top:50%;width:170px;aspect-ratio:9/16;border-radius:22px;transform:translateY(-46%) scale(.94);transform-origin:center}
-  .pv-show .pv.pv-game{transform:translateY(-50%)}
-  .pv-book{left:12px;bottom:calc(100% - 24px);width:220px;aspect-ratio:1;border-radius:18px;border-color:var(--navy)}
-  .pv img,.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
-  .pv img.on,.pv video{opacity:1}
-  .pv-show .pv{opacity:1;transform:none}
-  .pvbtn{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;padding:10px 16px;min-height:44px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
-  .pvbtn[aria-expanded="true"]{background:var(--navy);color:#fff}
-  .ctact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-  .ctact .pvbtn{font-size:14px;padding:6px 12px;min-height:36px}
-  @media (hover:hover) and (pointer:fine){.pvbtn{display:none}}
-  @media (hover:none),(pointer:coarse){
-    .pv{position:relative;inset:auto;display:none;transform:none;opacity:1;pointer-events:auto;margin-top:14px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-    .pv-on .pv{display:block}
-    .pv.pv-game,.pv-show .pv.pv-game{width:170px;top:auto;right:auto;transform:none}
-    .ct.pv-on{flex-wrap:wrap}
-    .pv-book{flex-basis:100%;width:100%;max-width:300px;margin:2px auto 0}
-  }
   @media (max-width:900px){.games{grid-template-columns:1fr}}
   @media (max-width:480px){.game{grid-template-columns:72px 1fr;gap:14px;padding:20px 18px}.game .gi{width:72px;height:72px;border-radius:18px;font-size:32px}}
 
@@ -442,16 +416,15 @@
       <div class="head reveal">
         <span class="eyebrow">PROJECTS</span>
         <h2 data-en="What we've made">직접 만든 것들</h2>
-        <p data-en="Hover over a card (or tap Preview) to see it in action. New games are on the way.">카드에 마우스를 올리면(폰은 미리보기) 플레이 화면이 나와요. 새 게임도 곧 나와요.</p>      </div>
+        <p data-en="New games are on the way.">새 게임도 곧 나와요.</p>      </div>
       <!-- 검색 로봇용 한국어 사본: 자바스크립트를 안 읽는 로봇도 내용을 보게 render() 결과를 미리 넣어 둠. 화면에서는 render()가 바로 덮어쓴다. GAMES·CONTENTS·FAQ 배열을 바꾸면 이 사본도 같이 갱신. -->
       <div class="games" id="gameList">
     <article class="game reveal in">
       <img class="gi" src="images/games/dotzombies.webp" alt="도트 좀비: 10분 생존 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🧟</div>'">
-      <div><span class="badge live">출시</span> <span class="vtag">▶ 플레이 영상</span><h3>도트 좀비: 10분 생존</h3>
+      <div><span class="badge live">출시</span><h3>도트 좀비: 10분 생존</h3>
         <div class="genre"><b>GAME</b> · 픽셀 생존 액션 · Android</div><p>헬기에서 좀비 속으로 낙하! 무기를 합체하며 10분을 버티는 도트 생존 액션.</p>
-        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.dotzombies" target="_blank" rel="noopener">▶ Google Play에서 보기</a><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.dotzombies" target="_blank" rel="noopener">▶ Google Play에서 보기</a></div>
         
-        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/dotzombies_ko_poster.jpg"><source src="videos/dotzombies_ko.mp4" type="video/mp4"></video></div>
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>헬기에서 낙하해 몰려오는 좀비를 상대하는 생존 액션</li><li>같은 무기를 합체해 더 강한 무기로</li><li>Google Play 게임즈 로그인 시 진행 기록 클라우드 저장</li></ul>
           <a class="plink" href="privacy/dotzombies.html">이 게임의 개인정보처리방침 →</a>
@@ -459,11 +432,10 @@
     </article>
     <article class="game reveal in">
       <img class="gi" src="images/games/hanjan.webp" alt="A Glass of Time: Bartender 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🍸</div>'">
-      <div><span class="badge live">해외 출시</span> <span class="vtag">▶ 플레이 영상</span><h3>A Glass of Time: Bartender</h3>
+      <div><span class="badge live">해외 출시</span><h3>A Glass of Time: Bartender</h3>
         <div class="genre"><b>GAME</b> · 픽셀 바텐더 타이쿤 · Android</div><p>주문을 받고, 따르고, 흔들고, 내어 주세요. 픽셀 아트 바텐더 타이쿤.</p>
-        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.hanjan" target="_blank" rel="noopener">▶ Google Play에서 보기</a><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.hanjan" target="_blank" rel="noopener">▶ Google Play에서 보기</a></div>
         <p class="gnote">국내 Google Play에는 출시되지 않았어요. 해외 스토어에서만 받을 수 있어요.</p>
-        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/hanjan_ko_poster.jpg"><source src="videos/hanjan_ko.mp4" type="video/mp4"></video></div>
         <details class="gmore"><summary>자세히 보기</summary>
           
           <a class="plink" href="privacy/hanjan.html">이 게임의 개인정보처리방침 →</a>
@@ -471,11 +443,10 @@
     </article>
     <article class="game reveal in">
       <img class="gi" src="images/games/threestarguard.webp" alt="별 셋 수비대: 합성 타워 디펜스 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⭐</div>'">
-      <div><span class="badge soon">출시 예정</span> <span class="vtag">▶ 플레이 영상</span><h3>별 셋 수비대: 합성 타워 디펜스</h3>
+      <div><span class="badge soon">출시 예정</span><h3>별 셋 수비대: 합성 타워 디펜스</h3>
         <div class="genre"><b>GAME</b> · 전략 디펜스 · Android</div><p>귀여운 영웅을 모아 합치고 배치해 몰려오는 몬스터를 막는 전략 디펜스 게임!</p>
-        <div class="stores"><span>곧 출시</span><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        <div class="stores"><span>곧 출시</span></div>
         
-        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/threestarguard_ko_poster.jpg"><source src="videos/threestarguard_ko.mp4" type="video/mp4"></video></div>
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>같은 영웅 셋을 합쳐 ★2, ★3으로 승급</li><li>원소·직업 시너지로 나만의 덱 완성</li><li>10개 챕터 100 스테이지, 무한 모드와 일일 도전</li></ul>
           <a class="plink" href="privacy/threestarguard.html">이 게임의 개인정보처리방침 →</a>
@@ -483,11 +454,10 @@
     </article>
     <article class="game reveal in">
       <img class="gi" src="images/games/linemercs.webp" alt="한 줄 용병단: 줄 세우기 전략 RPG 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⚔️</div>'">
-      <div><span class="badge soon">출시 예정</span> <span class="vtag">▶ 플레이 영상</span><h3>한 줄 용병단: 줄 세우기 전략 RPG</h3>
+      <div><span class="badge soon">출시 예정</span><h3>한 줄 용병단: 줄 세우기 전략 RPG</h3>
         <div class="genre"><b>GAME</b> · 전략 자동 전투 로그라이트 · Android</div><p>용병을 한 줄로 세우고 순서를 바꿔 싸우는 전략 자동 전투 로그라이트!</p>
-        <div class="stores"><span>곧 출시</span><button type="button" class="pvbtn" aria-expanded="false">▶ 미리보기</button></div>
+        <div class="stores"><span>곧 출시</span></div>
         
-        <div class="pv pv-game" role="img" aria-label="게임 화면 미리보기"><video muted loop playsinline preload="none" poster="videos/linemercs_ko_poster.jpg"><source src="videos/linemercs_ko.mp4" type="video/mp4"></video></div>
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>10종 용병, 1~4번 자리마다 다른 기술</li><li>전투 중 카드를 끌어 자리 바꾸기</li><li>12개 지역 41장, 매 판 달라지는 유물과 던전</li></ul>
           <a class="plink" href="privacy/linemercs.html">이 게임의 개인정보처리방침 →</a>
@@ -598,12 +568,8 @@
    privacy  : 게임별 개인정보처리방침 주소 (선택)
    badge    : 상태 배지 글자를 따로 정할 때 {ko,en} (선택, 예: 해외 출시)
    note     : 스토어 버튼 아래 안내 문구 {ko,en} (선택)
-   preview  : 마우스를 올리면 넘어가는 스크린샷 {ko:[...], en:[...]} (선택)
-   video    : 플레이 영상 {ko:"videos/...mp4", en:"..."} — 있으면 preview 대신 영상 재생 (세로 360×640, 소리 포함)
-   poster   : 영상 첫 장면 그림 {ko,en} (선택)
    ※ 실제로 출시된 게임만 "live"로 바꿔 주세요.
    ========================================================= */
-const shots=(id,lang,n)=>Array.from({length:n},(_,i)=>`images/preview/${id}/${lang}_${i+1}.webp`);
 const GAMES = [
   { title:{ko:"도트 좀비: 10분 생존", en:"Dot Zombies: 10-Min Survival"},
     genre:{ko:"픽셀 생존 액션", en:"Pixel survival action"},
@@ -614,10 +580,7 @@ const GAMES = [
     play:"https://play.google.com/store/apps/details?id=ymh.dotzombies",
     features:{ko:["헬기에서 낙하해 몰려오는 좀비를 상대하는 생존 액션","같은 무기를 합체해 더 강한 무기로","Google Play 게임즈 로그인 시 진행 기록 클라우드 저장"],
               en:["Survival action against endless zombie hordes","Fuse matching weapons into stronger ones","Progress saved to the cloud with Google Play Games"]},
-    privacy:"privacy/dotzombies.html",
-    preview:{ko:shots("dotzombies","ko",4), en:shots("dotzombies","en",4)},
-    video:{ko:"videos/dotzombies_ko.mp4", en:"videos/dotzombies_en.mp4"},
-    poster:{ko:"videos/dotzombies_ko_poster.jpg", en:"videos/dotzombies_en_poster.jpg"} },
+    privacy:"privacy/dotzombies.html" },
   { title:{ko:"A Glass of Time: Bartender", en:"A Glass of Time: Bartender"},
     genre:{ko:"픽셀 바텐더 타이쿤", en:"Pixel bartender tycoon"},
     desc:{ko:"주문을 받고, 따르고, 흔들고, 내어 주세요. 픽셀 아트 바텐더 타이쿤.",
@@ -627,9 +590,7 @@ const GAMES = [
     play:"https://play.google.com/store/apps/details?id=ymh.hanjan",
     badge:{ko:"해외 출시", en:"Out now"},
     note:{ko:"국내 Google Play에는 출시되지 않았어요. 해외 스토어에서만 받을 수 있어요.", en:""},
-    privacy:"privacy/hanjan.html",
-    video:{ko:"videos/hanjan_ko.mp4", en:"videos/hanjan_en.mp4"},
-    poster:{ko:"videos/hanjan_ko_poster.jpg", en:"videos/hanjan_en_poster.jpg"} },
+    privacy:"privacy/hanjan.html" },
   { title:{ko:"별 셋 수비대: 합성 타워 디펜스", en:"Three Star Guard: Merge TD"},
     genre:{ko:"전략 디펜스", en:"Strategy defense"},
     desc:{ko:"귀여운 영웅을 모아 합치고 배치해 몰려오는 몬스터를 막는 전략 디펜스 게임!",
@@ -639,10 +600,7 @@ const GAMES = [
     play:"",
     features:{ko:["같은 영웅 셋을 합쳐 ★2, ★3으로 승급","원소·직업 시너지로 나만의 덱 완성","10개 챕터 100 스테이지, 무한 모드와 일일 도전"],
               en:["Merge three of the same hero into ★2 and ★3","Build your deck with element and class synergies","10 chapters, 100 stages, plus Endless mode and Daily Challenges"]},
-    privacy:"privacy/threestarguard.html",
-    preview:{ko:shots("threestarguard","ko",4), en:shots("threestarguard","en",4)},
-    video:{ko:"videos/threestarguard_ko.mp4", en:"videos/threestarguard_en.mp4"},
-    poster:{ko:"videos/threestarguard_ko_poster.jpg", en:"videos/threestarguard_en_poster.jpg"} },
+    privacy:"privacy/threestarguard.html" },
   { title:{ko:"한 줄 용병단: 줄 세우기 전략 RPG", en:"Line Mercs: Order Tactics RPG"},
     genre:{ko:"전략 자동 전투 로그라이트", en:"Strategy auto-battle roguelite"},
     desc:{ko:"용병을 한 줄로 세우고 순서를 바꿔 싸우는 전략 자동 전투 로그라이트!",
@@ -652,10 +610,7 @@ const GAMES = [
     play:"",
     features:{ko:["10종 용병, 1~4번 자리마다 다른 기술","전투 중 카드를 끌어 자리 바꾸기","12개 지역 41장, 매 판 달라지는 유물과 던전"],
               en:["10 mercenary classes with a different skill in each slot","Drag cards to swap positions mid-battle","41 chapters across 12 regions, new relics and paths every run"]},
-    privacy:"privacy/linemercs.html",
-    preview:{ko:shots("linemercs","ko",4), en:shots("linemercs","ko",4)},
-    video:{ko:"videos/linemercs_ko.mp4", en:"videos/linemercs_en.mp4"},
-    poster:{ko:"videos/linemercs_ko_poster.jpg", en:"videos/linemercs_en_poster.jpg"} },
+    privacy:"privacy/linemercs.html" },
   { title:{ko:"와장창 광산: 돌 깨기 키우기", en:"Shatter Mine: Rock Breaker"},
     genre:{ko:"캐주얼 채굴 성장", en:"Casual mining growth"},
     desc:{ko:"돌을 두드려 와장창! 캔 자원으로 곡괭이와 스킬을 키워 더 깊이 내려가는 돌 깨기 성장 게임.",
@@ -701,8 +656,8 @@ const FAQ = [
 
 let lang="ko";
 try{ lang = localStorage.getItem("dyo_lang") || ((navigator.language||"ko").startsWith("ko") ? "ko" : "en"); }catch(e){}
-const ST={ko:{live:"출시",soon:"출시 예정",dev:"개발 중",play:"Google Play에서 보기",none:"곧 출시",more:"교보문고에서 보기 →",ready:"준비 중",menuOpen:"메뉴 열기",menuClose:"메뉴 닫기",langLabel:"Switch to English",detail:"자세히 보기",gpriv:"이 게임의 개인정보처리방침",pv:"미리보기",pvGame:"게임 화면 미리보기",pvBook:"책 내용 미리보기",sndOff:"🔇 소리 켜기",sndOn:"🔊 소리 끄기",vtag:"플레이 영상"},
-          en:{live:"Out now",soon:"Coming soon",dev:"In development",play:"Get it on Google Play",none:"Coming soon",more:"View on Kyobo →",ready:"Coming soon",menuOpen:"Open menu",menuClose:"Close menu",langLabel:"한국어로 보기",detail:"Details",gpriv:"Privacy policy for this game",pv:"Preview",pvGame:"Gameplay preview",pvBook:"Book preview",sndOff:"🔇 Sound on",sndOn:"🔊 Sound off",vtag:"Gameplay video"}};
+const ST={ko:{live:"출시",soon:"출시 예정",dev:"개발 중",play:"Google Play에서 보기",none:"곧 출시",more:"교보문고에서 보기 →",ready:"준비 중",menuOpen:"메뉴 열기",menuClose:"메뉴 닫기",langLabel:"Switch to English",detail:"자세히 보기",gpriv:"이 게임의 개인정보처리방침"},
+          en:{live:"Out now",soon:"Coming soon",dev:"In development",play:"Get it on Google Play",none:"Coming soon",more:"View on Kyobo →",ready:"Coming soon",menuOpen:"Open menu",menuClose:"Close menu",langLabel:"한국어로 보기",detail:"Details",gpriv:"Privacy policy for this game"}};
 const ORDER={live:0,soon:1,dev:2};
 
 document.querySelectorAll("[data-en]").forEach(n=>n.dataset.ko=n.innerHTML);
@@ -713,70 +668,16 @@ function iconHtml(g,lang){
     ? `<img class="gi" src="${g.icon}" alt="${g.title[lang]}${lang==="ko"?" 아이콘":" icon"}" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>${g.emoji}</div>'">`
     : `<div class="gi" aria-hidden="true">${g.emoji}</div>`;
 }
-/* 미리보기: 영상이 있으면 영상, 없으면 그림을 차례로 넘김 */
-function pvHtml(item,kind){
-  const t=ST[lang];
-  const v=item.video&&(item.video[lang]||item.video.ko);
-  const imgs=Array.isArray(item.preview)?item.preview:(item.preview&&(item.preview[lang]||item.preview.ko));
-  if(!v&&!(imgs&&imgs.length))return "";
-  const label=kind==="game"?t.pvGame:t.pvBook;
-  const poster=(item.poster&&(item.poster[lang]||item.poster.ko))||(imgs&&imgs[0]);
-  const inner=v
-    ? `<video muted loop playsinline preload="none" ${poster?`poster="${poster}"`:""}><source src="${v}" type="video/mp4"></video>`
-    : imgs.map((s,i)=>`<img ${i?"":`class="on" `}data-src="${s}" alt="">`).join("");
-  return `<div class="pv pv-${kind}" role="img" aria-label="${label}">${inner}</div>`;
-}
-function pvBtn(){return `<button type="button" class="pvbtn" aria-expanded="false">▶ ${ST[lang].pv}</button>`}
-const canHover=matchMedia("(hover:hover) and (pointer:fine)").matches;
-/* 게임 영상 소리: 버튼을 한 번 눌러야 켜짐(브라우저가 누르기 전 소리 재생을 막음) */
-let soundOn=false;
-function setSound(on){
-  soundOn=on;const b=document.getElementById("sndBtn");if(!b)return;
-  b.setAttribute("aria-pressed",on);b.textContent=on?ST[lang].sndOn:ST[lang].sndOff;
-  document.querySelectorAll(".pv video").forEach(v=>{if(!v.paused)v.muted=!on;});
-}
-const lessMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function startPv(card){
-  const pv=card.querySelector(".pv"); if(!pv)return;
-  pv.querySelectorAll("img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")});
-  const v=pv.querySelector("video");
-  if(v){
-    v.currentTime=0;v.muted=!soundOn;
-    v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
-    return;
-  }
-  const imgs=[...pv.querySelectorAll("img")]; if(imgs.length<2||lessMotion)return;
-  clearInterval(card._pv); let k=imgs.findIndex(i=>i.classList.contains("on")); if(k<0)k=0;
-  card._pv=setInterval(()=>{imgs[k].classList.remove("on");k=(k+1)%imgs.length;imgs[k].classList.add("on")},1100);
-}
-function stopPv(card){clearInterval(card._pv);const v=card.querySelector(".pv video");if(v)v.pause()}
-function bindPv(){
-  document.querySelectorAll(".game,.ct").forEach(card=>{
-    if(!card.querySelector(".pv"))return;
-    if(canHover){
-      card.addEventListener("mouseenter",()=>{card.classList.add("pv-show");startPv(card)});
-      card.addEventListener("mouseleave",()=>{if(!card.classList.contains("pv-on")){card.classList.remove("pv-show");stopPv(card)}});
-    }
-    const b=card.querySelector(".pvbtn");
-    if(b)b.addEventListener("click",()=>{
-      const on=!card.classList.contains("pv-on");
-      card.classList.toggle("pv-on",on);card.classList.toggle("pv-show",on);b.setAttribute("aria-expanded",on);
-      on?startPv(card):stopPv(card);
-    });
-  });
-}
 function render(){
   const t=ST[lang];
-  document.querySelectorAll(".game,.ct").forEach(stopPv);
   const list=[...GAMES].sort((a,b)=>(ORDER[a.status]??9)-(ORDER[b.status]??9));
   document.getElementById("gameList").innerHTML=list.map(g=>`
     <article class="game reveal in">
       ${iconHtml(g,lang)}
-      <div><span class="badge ${g.status}">${(g.badge&&g.badge[lang])||t[g.status]}</span>${g.video?` <span class="vtag">▶ ${t.vtag}</span>`:""}<h3>${g.title[lang]}</h3>
+      <div><span class="badge ${g.status}">${(g.badge&&g.badge[lang])||t[g.status]}</span><h3>${g.title[lang]}</h3>
         <div class="genre"><b>GAME</b> · ${g.genre[lang]} · ${g.platform||"Android"}</div><p>${g.desc[lang]}</p>
-        <div class="stores">${g.play?`<a href="${g.play}" target="_blank" rel="noopener">▶ ${t.play}</a>`:`<span>${t.none}</span>`}${pvHtml(g,"game")?pvBtn():""}</div>
+        <div class="stores">${g.play?`<a href="${g.play}" target="_blank" rel="noopener">▶ ${t.play}</a>`:`<span>${t.none}</span>`}</div>
         ${g.note&&g.note[lang]?`<p class="gnote">${g.note[lang]}</p>`:""}
-        ${pvHtml(g,"game")}
         ${(g.features||g.privacy)?`<details class="gmore"><summary>${t.detail}</summary>
           ${g.features?`<ul>${g.features[lang].map(f=>`<li>${f}</li>`).join("")}</ul>`:""}
           ${g.privacy?`<a class="plink" href="${g.privacy}${lang==="en"?"?lang=en":""}">${t.gpriv} →</a>`:""}
@@ -788,12 +689,7 @@ function render(){
   document.getElementById("faq").innerHTML=FAQ.map(f=>`<details><summary>${f.q[lang]}</summary><p>${f.a[lang]}</p></details>`).join("");
   document.getElementById("gameCount").textContent=GAMES.filter(g=>g.status==="live").length;
   document.getElementById("soonCount").textContent=GAMES.filter(g=>g.status==="soon").length;
-  bindPv();
-  setSound(soundOn);
 }
-/* 소리 켜기 버튼은 뺐음(2026-11-27): 영상은 항상 소리 없이. 다시 넣으려면 게임 제목 아래에
-   <button type="button" class="sndbtn" id="sndBtn" aria-pressed="false">🔇 소리 켜기</button> 를 넣고 아래 줄의 주석을 푼다.
-document.getElementById("sndBtn").addEventListener("click",()=>setSound(!soundOn)); */
 const burger=document.getElementById("burger");
 function applyLang(){
   document.documentElement.lang=lang;
