@@ -17,7 +17,7 @@
 ```
 index.html            메인 한 장(헤더 → 첫 화면 → 사업분야 #business → 프로젝트 #games → 회사소개 #about → FAQ·문의 #support → 푸터)
 privacy.html          회사 공통 개인정보처리방침 + 게임별 방침 목록(한/영)
-privacy/*.html        게임별 방침: dotzombies, hanjan, threestarguard, linemercs, shattermine (한국어/English 탭, ?lang=en)
+privacy/*.html        게임·앱별 방침: dotzombies, hanjan, threestarguard, linemercs, shattermine, janhyang (한국어/English 탭, ?lang=en)
 images/               mark.png(왼쪽 위 마크), logo.jpg(회사소개), cat.png(첫 화면·회사소개·문의·새 게임 안내), og*.jpg, favicon-48/96/192.png (cat-laptop.webp는 2026-12-20부터 안 쓰임)
 images/games/*.webp   게임 아이콘 256px (5개)
 images/projects/*.webp 게임을 펼쳤을 때의 실제 플레이 화면 720x450(16:10, 녹화 영상 프레임). 와장창 광산은 없음(아이콘으로 대신)
@@ -73,6 +73,7 @@ push 전에 **항상** 아래를 순서대로 한다. 하나라도 실패하면 
 - 사업자 정보는 푸터에 그대로 둔다(미리보기 링크에도 그대로, 사용자 결정).
 - **2026-12-20 리디자인 3차**(브랜치 `redesign3`, 사용자가 준 다크 남색 시안 기준, 섹션마다 캡처로 승인받아 진행): 전체 남색 배경(섹션 교대 #07152E / #0C1D3C), 히어로는 멈춘 큰 cat.png + SVG 장식(손 흔드는 고양이는 실패해 되돌림 — 움직이는 고양이 다시 시도하지 말 것), 사업분야 그림 카드 3장, 회사소개 제목 "재미있는 걸 꾸준히 만듭니다."·통계 2칸(출시·출시 예정, "만드는 사람" 삭제)·IDEA→RELEASE 과정, 문의는 노란 테두리 CTA + 큰 이메일 버튼. **답변 기간 약속(영업일 2~3일 등)은 문의·FAQ 어디에도 쓰지 않는다**. YouTube·GitHub 링크는 넣지 않음. 프로젝트는 접이식 목록(2열은 사용자가 거절, 한 줄에 하나로 확정).
 - 사업분야·히어로 그림 정리(2026-12-20, 사용자 지적): SOFTWARE 그림의 슬라이드 스위치 삭제, 폰 화면은 고양이 얼굴 대신 할 일 목록 앱 화면. 히어로 회로 기판과 HARDWARE 기판은 부품마다 배선이 반듯하게 칩·패드로 이어지게 다시 그림("회로가 이상하다"는 지적).
+- **잔향(테이스팅 노트 앱) 방침 게시**(2026-12-20, 사용자 요청): `privacy/janhyang.html`(시행일 2026-12-20), `privacy.html` 목록 맨 끝과 `sitemap.xml`에 추가. 원문은 잔향 저장소의 게시용 방침 파일(한국어·English 부분 그대로). 출시 전 앱이라 첫 화면 카드에는 아직 넣지 않음. Play Console과 Google 로그인 설정의 방침 URL로 쓰인다.
 
 ## 현재 상태와 다음 할 일
 
@@ -103,5 +104,5 @@ push 전에 **항상** 아래를 순서대로 한다. 하나라도 실패하면 
 ## 출시 관련
 
 - 웹사이트라 앱 패키지명·서명 키는 없다. 도메인 연결은 `CNAME`, AdMob 인증은 `app-ads.txt`(루트에 있어야 함).
-- 게임별 개인정보처리방침 공개 주소: `https://dyodyodyo.com/privacy/{dotzombies|hanjan|threestarguard|linemercs|shattermine}.html` — Google Play Console과 AdMob GDPR 메시지가 이 주소를 참조한다.
+- 게임별 개인정보처리방침 공개 주소: `https://dyodyodyo.com/privacy/{dotzombies|hanjan|threestarguard|linemercs|shattermine|janhyang}.html` — Google Play Console과 AdMob GDPR 메시지가 이 주소를 참조한다.
 - 검색엔진: 구글 색인 요청(2026-11-28), 네이버 서치어드바이저 사이트맵 등록·수집 요청(2026-11-27·12-04).
