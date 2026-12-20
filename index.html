@@ -195,27 +195,52 @@
   @media (max-width:640px){section{padding:72px 0}.head,.head.center{margin-bottom:32px}}
 
   /* Business (2026-12 리디자인: 카드·아이콘 상자 대신 번호 + 구분선 목록) */
-  #business{background:#fff;border-bottom:1px solid var(--line)}
-  .biz-wrap{display:grid;grid-template-columns:.8fr 1.4fr;gap:56px;align-items:start}
-  #business .head{margin:0;position:sticky;top:110px}
-  #business .eyebrow{display:flex;align-items:center;gap:12px;background:none;padding:0;border-radius:0;color:var(--navy);font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;margin-bottom:16px}
+  /* ---------- 사업분야 (2026-12 리디자인: 남색 위 카드 3장, 위쪽 그림 + 아래 글. 높이 통일) ---------- */
+  #business{background:#0C1D3C;color:#C9D1E3;padding:48px 0 96px}
+  #business .head{max-width:none;margin:0 0 32px}
+  #business .head h2{color:#fff}
+  #business .head p{color:#B8C2D8}
+  #business .eyebrow{display:flex;align-items:center;gap:12px;background:none;padding:0;border-radius:0;color:var(--yellow);font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;margin-bottom:14px}
   #business .eyebrow::before{content:"";width:28px;height:2px;background:var(--yellow)}
-  .biz-list{list-style:none;border-top:2px solid var(--navy)}
-  .biz{display:grid;grid-template-columns:72px 1fr;gap:0 20px;padding:28px 0;border-bottom:1px solid var(--line)}
-  .biz .num{font-family:var(--round);font-weight:700;font-size:34px;line-height:1;color:var(--navy)}
-  .biz .label{font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
-  .biz h3{font-size:24px;margin-bottom:8px}
-  .biz p{font-size:16px;margin-bottom:12px;max-width:560px}
-  .biz .tags{display:flex;flex-wrap:wrap;gap:4px 0;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:14px}
-  .biz .tags span+span::before{content:"";display:inline-block;width:1px;height:12px;background:#C9CFDB;margin:0 12px;vertical-align:-1px}
-  .bizlink{display:inline-block;font-weight:800;font-size:15px;color:var(--navy);border-bottom:3px solid var(--yellow);padding:2px 0;text-decoration:none}
-  .bizlink:hover{border-color:var(--navy)}
-  .bizsub{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:20px 0 0 92px;color:var(--muted);font-size:15px;text-decoration:none}
-  .bizsub .label{font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em}
-  .bizsub b{color:var(--navy);font-size:14.5px;border-bottom:2px solid var(--yellow)}
-  .bizsub:hover b{border-color:var(--navy)}
-  @media (max-width:900px){.biz-wrap{grid-template-columns:1fr;gap:28px}#business .head{position:static}}
-  @media (max-width:480px){.biz{grid-template-columns:44px 1fr;gap:0 12px;padding:24px 0}.biz .num{font-size:26px}.bizsub{padding-left:0}.biz .tags{flex-direction:column;gap:2px}.biz .tags span+span::before{display:none}}
+  .biz-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .biz{display:flex;flex-direction:column;background:var(--navy-2);border:1.5px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden}
+  .bz-art{position:relative;height:210px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#26427E 0%,#132A55 55%,#0E2148 100%);border-bottom:1.5px solid rgba(255,255,255,.08)}
+  .bz-art svg,.bz-art img{position:absolute;display:block}
+  /* GAME: 실제 게임 화면 3장 */
+  .bz-art .shot{width:31%;aspect-ratio:3/4;border:3px solid #000;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.35);object-fit:cover;background:#000}
+  .bz-art .shot.a{left:6%;top:18%;transform:rotate(-7deg)}
+  .bz-art .shot.b{left:34.5%;top:9%;z-index:1}
+  .bz-art .shot.c{right:6%;top:18%;transform:rotate(7deg)}
+  .bz-art .spark{width:24px}
+  .bz-body{flex:1;display:flex;flex-direction:column;padding:24px 24px 26px}
+  .bz-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .bz-top svg{width:26px;height:26px;color:var(--yellow);flex:none}
+  .biz .label{font-family:var(--round);font-weight:700;font-size:20px;letter-spacing:.06em;color:#fff}
+  .biz h3{font-size:19px;color:var(--yellow);margin-bottom:8px}
+  .biz p{font-size:16px;color:#C9D1E3;margin-bottom:16px}
+  .biz .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .biz .tags span{font-weight:700;font-size:14px;color:#E6EBF5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:4px 10px;line-height:1.5}
+  .bizlink{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:#fff;text-decoration:none}
+  .bizlink i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--navy);font-style:normal;font-size:17px;border:2px solid #000;transition:transform .15s}
+  .bizlink:hover i{transform:translateX(3px)}
+  .bizlink:hover{color:var(--yellow)}
+  .bizsub{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-top:22px;padding:16px 20px;border:1.5px dashed rgba(255,255,255,.16);border-radius:14px;color:#B8C2D8;font-size:15px;text-decoration:none}
+  .bizsub .label{font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;color:#fff}
+  .bizsub b{color:var(--yellow);font-size:14.5px;border-bottom:2px solid var(--yellow)}
+  .bizsub:hover{border-color:rgba(255,212,59,.5)}
+  /* 태블릿: 카드 한 줄에 하나, 그림 왼쪽 · 글 오른쪽 */
+  @media (max-width:900px){
+    .biz-list{grid-template-columns:1fr;gap:18px}
+    .biz{display:grid;grid-template-columns:40% 1fr}
+    .bz-art{height:auto;min-height:240px;border-bottom:0;border-right:1.5px solid rgba(255,255,255,.08)}
+  }
+  /* 폰: 그림 위 · 글 아래 */
+  @media (max-width:600px){
+    #business{padding:36px 0 72px}
+    .biz{display:flex}
+    .bz-art{height:200px;min-height:0;border-right:0;border-bottom:1.5px solid rgba(255,255,255,.08)}
+    .bz-body{padding:20px 20px 22px}
+  }
 
   /* Games */
   #games{background:var(--navy);color:#C9D1E3}
@@ -375,48 +400,107 @@
   <!-- BUSINESS -->
   <section id="business">
     <div class="wrap">
-      <div class="biz-wrap">
       <div class="head reveal">
         <span class="eyebrow">WHAT WE DO</span>
         <h2 data-en="Three things we build">세 가지를 직접 만듭니다</h2>
         <p data-en="We plan, design and build ideas ourselves, and ship them as real, working things.">아이디어를 기획하고, 설계하고, 직접 개발해 결과물로 내놓아요.</p>
       </div>
-      <div>
       <ol class="biz-list">
         <li class="biz reveal">
-          <span class="num" aria-hidden="true">01</span>
-          <div>
-          <div class="label">GAME</div>
-          <h3 data-en="Mobile games">모바일 게임</h3>
-          <p data-en="Easy to start, hard to put down. We plan, build and run our own mobile games.">쉽게 시작하고 자꾸 생각나는 모바일 게임을 기획부터 운영까지 직접 해요.</p>
-          <p class="tags"><span data-en="Casual &amp; strategy games">캐주얼 · 전략 게임</span><span data-en="Google Play releases">Google Play 출시</span><span data-en="Multilingual live service">다국어 · 라이브 운영</span></p>
-          <a class="bizlink" href="#games" data-en="See our games →">게임 프로젝트 보기 →</a>
+          <div class="bz-art">
+            <!-- 실제 게임 화면(스토어 스크린샷의 플레이 부분만 잘라 씀): 도트 좀비 · 별 셋 수비대 · 한 줄 용병단 -->
+            <img class="shot a" src="images/biz/dotzombies.webp" alt="" width="240" height="320" loading="lazy">
+            <img class="shot b" src="images/biz/threestarguard.webp" alt="" width="240" height="320" loading="lazy">
+            <img class="shot c" src="images/biz/linemercs.webp" alt="" width="240" height="320" loading="lazy">
+            <svg class="spark" style="left:4%;top:8%" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#FFD43B"/></svg>
+            <svg class="spark" style="right:5%;top:6%;width:18px" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#7C93D1"/></svg>
+          </div>
+          <div class="bz-body">
+            <div class="bz-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg><span class="label">GAME</span></div>
+            <h3 data-en="Mobile games">모바일 게임</h3>
+            <p data-en="Easy to start, hard to put down. We plan, build and run our own mobile games.">쉽게 시작하고 자꾸 생각나는 모바일 게임을 기획부터 운영까지 직접 해요.</p>
+            <p class="tags"><span data-en="Casual &amp; strategy games">캐주얼 · 전략 게임</span><span data-en="Google Play releases">Google Play 출시</span><span data-en="Multilingual live service">다국어 · 라이브 운영</span></p>
+            <a class="bizlink" href="#games"><span data-en="See our games">게임 프로젝트 보기</span><i aria-hidden="true">→</i></a>
           </div>
         </li>
         <li class="biz reveal">
-          <span class="num" aria-hidden="true">02</span>
-          <div>
-          <div class="label">SOFTWARE</div>
-          <h3 data-en="Apps &amp; tools">앱 · 소프트웨어</h3>
-          <p data-en="Handy apps and small tools that make everyday work a little easier.">일상과 일을 조금 더 편하게 만드는 앱과 작은 도구를 만들어요.</p>
-          <p class="tags"><span data-en="Utility &amp; lifestyle apps">생활 · 유틸리티 앱</span><span data-en="Developer tools">개발 도구</span></p>
-          <a class="bizlink" href="#support" data-en="Ask about software →">개발 문의하기 →</a>
+          <div class="bz-art">
+          <svg style="left:50%;top:50%;width:92%;height:88%;transform:translate(-50%,-50%)" aria-hidden="true" viewBox="0 0 340 200">
+            <g transform="rotate(-4 150 100)">
+              <rect x="40" y="26" width="196" height="132" rx="14" fill="#1F3768" stroke="#050d1d" stroke-width="5"/>
+              <path d="M40 52h196" stroke="#050d1d" stroke-width="5"/>
+              <circle cx="58" cy="39" r="5" fill="#FF8FA3"/><circle cx="74" cy="39" r="5" fill="#FFD43B"/><circle cx="90" cy="39" r="5" fill="#8CE99A"/>
+              <rect x="56" y="66" width="44" height="40" rx="9" fill="#4C6EF5" stroke="#050d1d" stroke-width="3.5"/>
+              <rect x="108" y="66" width="44" height="40" rx="9" fill="#FFD43B" stroke="#050d1d" stroke-width="3.5"/>
+              <rect x="56" y="112" width="44" height="34" rx="9" fill="#8CE99A" stroke="#050d1d" stroke-width="3.5"/>
+              <rect x="108" y="112" width="44" height="34" rx="9" fill="#FF8FA3" stroke="#050d1d" stroke-width="3.5"/>
+              <path d="M70 86h16M78 78v16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M122 80l8 6-8 6M132 92h8" stroke="#050d1d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M166 72h52M166 88h38M166 104h46M166 120h30M166 136h42" stroke="#7C93D1" stroke-width="5" stroke-linecap="round"/>
+              <path d="M166 72h22M166 104h18" stroke="#FFD43B" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(8 262 112)">
+              <rect x="222" y="44" width="80" height="140" rx="16" fill="#F4F6FB" stroke="#050d1d" stroke-width="5"/>
+              <rect x="232" y="60" width="60" height="96" rx="6" fill="#DCE4F7"/>
+              <path d="M244 112v-22l10 9h16l10-9v22a18 16 0 0 1-36 0z" fill="#fff" stroke="#050d1d" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M247 94l5 5M277 94l-5 5" stroke="#FF8FA3" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="254" cy="110" r="2.8" fill="#050d1d"/><circle cx="270" cy="110" r="2.8" fill="#050d1d"/>
+              <path d="M257 117q2.5 3 5 0q2.5 3 5 0" stroke="#050d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <rect x="240" y="138" width="44" height="10" rx="5" fill="#FFD43B" stroke="#050d1d" stroke-width="2.5"/>
+              <path d="M252 168h20" stroke="#050d1d" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(6 120)">
+              <rect x="0" y="0" width="58" height="30" rx="15" fill="#8CE99A" stroke="#050d1d" stroke-width="4.5"/>
+              <circle cx="43" cy="15" r="10" fill="#fff" stroke="#050d1d" stroke-width="3.5"/>
+            </g>
+            <g transform="translate(300 36)">
+              <path d="M0-24l6 1 3 7 7-3 5 5-3 7 7 3 1 6-1 6-7 3 3 7-5 5-7-3-3 7-6 1-6-1-3-7-7 3-5-5 3-7-7-3-1-6 1-6 7-3-3-7 5-5 7 3 3-7z" fill="#FFD43B" stroke="#050d1d" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="8" fill="#1F3768" stroke="#050d1d" stroke-width="3.5"/>
+            </g>
+          </svg>
+          </div>
+          <div class="bz-body">
+            <div class="bz-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="label">SOFTWARE</span></div>
+            <h3 data-en="Apps &amp; tools">앱 · 소프트웨어</h3>
+            <p data-en="Handy apps and small tools that make everyday work a little easier.">일상과 일을 조금 더 편하게 만드는 앱과 작은 도구를 만들어요.</p>
+            <p class="tags"><span data-en="Utility &amp; lifestyle apps">생활 · 유틸리티 앱</span><span data-en="Developer tools">개발 도구</span></p>
+            <a class="bizlink" href="#support"><span data-en="Ask about software">개발 문의하기</span><i aria-hidden="true">→</i></a>
           </div>
         </li>
         <li class="biz reveal">
-          <span class="num" aria-hidden="true">03</span>
-          <div>
-          <div class="label">HARDWARE</div>
-          <h3 data-en="Electronics">하드웨어</h3>
-          <p data-en="Run by a hardware engineer — from circuit design to working prototypes.">하드웨어 개발자가 운영하는 스튜디오답게, 회로부터 시제품까지 다뤄요.</p>
-          <p class="tags"><span data-en="Circuit &amp; PCB design">회로 설계 · PCB</span><span data-en="FPGA">FPGA</span><span data-en="Prototyping">시제품 제작</span></p>
-          <a class="bizlink" href="#support" data-en="Ask about hardware →">개발 문의하기 →</a>
+          <div class="bz-art">
+          <svg style="left:50%;top:50%;width:94%;height:90%;transform:translate(-50%,-50%)" aria-hidden="true" viewBox="0 0 340 200">
+            <g transform="rotate(-6 150 104)">
+              <rect x="22" y="30" width="236" height="150" rx="14" fill="#2F9E6E" stroke="#050d1d" stroke-width="5"/>
+              <circle cx="38" cy="46" r="6" fill="#0C1D3C" stroke="#BDE8CF" stroke-width="2.5"/><circle cx="242" cy="46" r="6" fill="#0C1D3C" stroke="#BDE8CF" stroke-width="2.5"/><circle cx="38" cy="164" r="6" fill="#0C1D3C" stroke="#BDE8CF" stroke-width="2.5"/><circle cx="242" cy="164" r="6" fill="#0C1D3C" stroke="#BDE8CF" stroke-width="2.5"/>
+              <path d="M60 70h30v24M60 140h26l14-14M220 64h-32v30h-22M220 146h-30l-18-18M140 52v22M128 160v-22" stroke="#BDE8CF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="60" cy="70" r="5" fill="#E9C46A"/><circle cx="60" cy="140" r="5" fill="#E9C46A"/><circle cx="220" cy="64" r="5" fill="#E9C46A"/><circle cx="220" cy="146" r="5" fill="#E9C46A"/><circle cx="140" cy="52" r="5" fill="#E9C46A"/><circle cx="128" cy="160" r="5" fill="#E9C46A"/>
+              <rect x="100" y="74" width="64" height="62" rx="5" fill="#1A2235" stroke="#050d1d" stroke-width="4"/>
+              <path d="M108 74v-9M118 74v-9M128 74v-9M138 74v-9M148 74v-9M156 74v-9M108 136v9M118 136v9M128 136v9M138 136v9M148 136v9M156 136v9M100 84h-9M100 96h-9M100 108h-9M100 120h-9M164 84h9M164 96h9M164 108h9M164 120h9" stroke="#E9C46A" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="132" y="111" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#FFD43B">FPGA</text>
+              <rect x="40" y="96" width="34" height="14" rx="7" fill="#F1D9A6" stroke="#050d1d" stroke-width="3"/><path d="M50 96v14M58 96v14" stroke="#C0392B" stroke-width="3"/><path d="M64 96v14" stroke="#1A2235" stroke-width="3"/>
+              <rect x="196" y="104" width="22" height="30" rx="5" fill="#4C6EF5" stroke="#050d1d" stroke-width="3.5"/><path d="M196 112h22" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="232" cy="96" r="9" fill="#FF6B6B" stroke="#050d1d" stroke-width="3.5"/>
+              <circle cx="232" cy="96" r="18" fill="#FF6B6B" opacity=".18"/>
+            </g>
+            <g transform="rotate(7 292 62)">
+              <rect x="244" y="22" width="92" height="74" rx="12" fill="#1F3768" stroke="#050d1d" stroke-width="5"/>
+              <rect x="254" y="32" width="72" height="44" rx="5" fill="#0C1D3C"/>
+              <path d="M258 64l8 0 6-22 8 30 6-16 6 8h8l6-10 10 0" stroke="#8CE99A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="262" cy="86" r="4" fill="#FFD43B"/><circle cx="276" cy="86" r="4" fill="#FF8FA3"/>
+            </g>
+          </svg>
+          </div>
+          <div class="bz-body">
+            <div class="bz-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg><span class="label">HARDWARE</span></div>
+            <h3 data-en="Electronics">하드웨어</h3>
+            <p data-en="Run by a hardware engineer — from circuit design to working prototypes.">하드웨어 개발자가 운영하는 스튜디오답게, 회로부터 시제품까지 다뤄요.</p>
+            <p class="tags"><span data-en="Circuit &amp; PCB design">회로 설계 · PCB</span><span data-en="FPGA">FPGA</span><span data-en="Prototyping">시제품 제작</span></p>
+            <a class="bizlink" href="#support"><span data-en="Ask about hardware">개발 문의하기</span><i aria-hidden="true">→</i></a>
           </div>
         </li>
       </ol>
       <a class="bizsub reveal" href="#extras"><span class="label">CONTENTS</span><span data-en="Now and then we also make books and emoticons.">책과 이모티콘도 가끔 만들어요.</span><b data-en="See →">보기 →</b></a>
-      </div>
-      </div>
     </div>
   </section>
 
