@@ -145,7 +145,7 @@
   .on-dark .btn-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
   .on-dark .btn-white:hover{background:rgba(255,255,255,.08)}
 
-  /* ---------- Hero (2026-12 리디자인: 움직임·점 무늬·알약 라벨 없음) ---------- */
+  /* ---------- Hero (2026-12 리디자인: 점 무늬·알약 라벨 없음, 고양이는 손만 흔듦) ---------- */
   .hero{background:var(--navy);color:#C9D1E3;padding:136px 0 0;position:relative;overflow:hidden}
   .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
   .hero-text{position:relative;padding-bottom:72px}
@@ -158,9 +158,15 @@
   .hero .sub2{font-weight:800;font-size:16px;color:var(--yellow);margin:0 0 30px}
   .ctas{display:flex;gap:12px;flex-wrap:wrap}
   .hero .btn{border-radius:10px}
-  /* 오른쪽: 고양이(움직이지 않음). 노란 바닥 띠 위에 앉아 있음 */
+  /* 오른쪽: 고양이. 노란 바닥 띠 위에 앉아 있음 */
   .hero-cat{position:relative;align-self:end;justify-self:center;width:100%;max-width:470px;padding-top:58px;margin-bottom:-2px}
   .hero-cat img{width:100%;height:auto;display:block}
+  /* 손만 흔들기: 원본 그림을 몸통(cat-laptop-body)과 팔(cat-laptop-paw) 두 장으로 나눔. 팔은 팔꿈치(왼쪽 아래)를 축으로 두 번 흔들고 쉼.
+     노트북 윗선(67.13%) 아래로는 팔이 안 보이게 잘라 노트북 앞으로 나오지 않게 함. 움직임 줄이기 설정이면 멈춤(아래 공통 규칙) */
+  .cat-art{position:relative}
+  .paw-clip{position:absolute;inset:0;clip-path:inset(0 0 32.87% 0)}
+  .paw-clip .paw{position:absolute;inset:0;transform-origin:11.67% 67.13%;animation:wave 3.2s ease-in-out infinite}
+  @keyframes wave{0%,40%,100%{transform:none}10%,30%{transform:rotate(7deg)}20%{transform:rotate(1deg)}}
   .bubble{white-space:nowrap;position:absolute;top:0;left:4%;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:8px 14px;font-weight:800;font-size:15px;color:var(--navy);box-shadow:0 3px 0 #000}
   .bubble::after{content:"";position:absolute;bottom:-9px;right:40px;width:14px;height:14px;background:#fff;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
   @media (max-width:900px){
@@ -348,7 +354,10 @@
       </div>
       <div class="hero-cat">
         <div class="bubble" data-en="New Idea Discovered ✨💡">새로운 아이디어 발견 ✨💡</div>
-        <img src="images/cat-laptop.webp" alt="노트북 앞에서 손을 흔드는 됴됴됴 고양이 마스코트" data-en-alt="DYODYODYO cat mascot waving from a laptop" width="900" height="575">
+        <div class="cat-art">
+          <img src="images/cat-laptop-body.webp" alt="노트북 앞에서 손을 흔드는 됴됴됴 고양이 마스코트" data-en-alt="DYODYODYO cat mascot waving from a laptop" width="900" height="575">
+          <div class="paw-clip" aria-hidden="true"><img class="paw" src="images/cat-laptop-paw.webp" alt="" width="900" height="575"></div>
+        </div>
       </div>
     </div>
     <div class="hero-floor"></div>
