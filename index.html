@@ -243,31 +243,43 @@
   #games .head h2{color:#fff}
   #games .eyebrow{display:flex;align-items:center;gap:12px;background:none;padding:0;border-radius:0;color:var(--yellow);font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;margin-bottom:14px}
   #games .eyebrow::before{content:"";width:28px;height:2px;background:var(--yellow)}
-  .games{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}
+  /* 게임 목록: 접힌 줄(아이콘·제목·상태·화살표) → 누르면 아래로 상세가 펼쳐짐. 한 번에 하나만 펼침(아래 script). */
+  .games{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   /* --ac: 게임마다 다른 포인트 색(GAMES 배열의 accent) */
-  .game{--ac:var(--yellow);position:relative;display:flex;flex-direction:column;background:var(--navy-2);border:1.5px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transition:border-color .2s,transform .2s}
-  .game:hover{border-color:var(--ac);transform:translateY(-3px)}
-  .gshot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0A1834;border-bottom:3px solid var(--ac)}
+  .game{--ac:var(--yellow);background:var(--navy-2);border:1.5px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transition:border-color .2s}
+  .game:hover,.game.open{border-color:var(--ac)}
+  .game h3{margin:0;font-size:inherit}
+  .ghead{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px}
+  .ghead:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px;border-radius:22px}
+  .game .gi{flex:none;width:60px;height:60px;border-radius:16px;border:2px solid #000;object-fit:cover;background:var(--navy-3);display:grid;place-items:center;font-size:28px;overflow:hidden}
+  .gname{display:flex;align-items:center;gap:14px;min-width:0}
+  .gname .badge{margin-left:auto}
+  .gname b{font-size:18px;font-weight:800;line-height:1.35;color:#fff}
+  .garr{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#fff;transition:background .2s,border-color .2s,color .2s}
+  .garr::before{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+  .ghead:hover .garr{border-color:var(--yellow);color:var(--yellow)}
+  .game.open .garr{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+  .game.open .garr::before{transform:translateY(2px) rotate(-135deg)}
+  .gpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+  .game.open .gpanel{grid-template-rows:1fr}
+  .gpin{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .32s}
+  .game.open .gpin{visibility:visible;transition-delay:0s}
+  .gbody{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;align-items:start;padding:4px 22px 24px}
+  .gshot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0A1834;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);border-bottom:3px solid var(--ac)}
   .gshot>img{width:100%;height:100%;object-fit:cover;display:block}
-  /* 플레이 화면이 없는 게임: 아이콘을 흐리게 깔고 가운데에 아이콘 */
   .gshot.iconart::before{content:"";position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(22px) saturate(1.2) brightness(.55)}
   .gshot.iconart>img{position:absolute;left:50%;top:50%;width:38%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24%;border:3px solid #000;box-shadow:0 6px 0 rgba(0,0,0,.4)}
-  .gshot .badge{position:absolute;left:12px;top:12px;margin:0;z-index:1}
   .gshot .gtag{position:absolute;right:10px;bottom:10px;z-index:1;font-weight:700;font-size:14px;color:#fff;background:rgba(5,13,29,.72);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 10px;line-height:1.5}
-  .badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;border:2px solid #000;line-height:1.4}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;padding:3px 11px;border-radius:999px;border:2px solid #000;line-height:1.4;white-space:nowrap}
   .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
   .badge.live{background:#2FBF71;color:#fff}
   .badge.live::before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
   .badge.soon{background:var(--yellow);color:var(--navy)}
   .badge.dev{background:#DCE3F2;color:var(--navy)}
-  .gbody{flex:1;display:flex;flex-direction:column;padding:20px 22px 22px}
-  .gtitle{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .game .gi{flex:none;width:52px;height:52px;border-radius:14px;border:2px solid #000;object-fit:cover;background:var(--navy-3);display:grid;place-items:center;font-size:26px;overflow:hidden}
-  .game h3{font-size:19px;line-height:1.3;color:#fff}
+  .game h4{font-size:19px;line-height:1.35;color:#fff;margin-bottom:6px}
   .game .genre{font-weight:700;font-size:14px;color:#9AA6C2;margin-bottom:8px}
   .game .genre b{font-family:var(--round);letter-spacing:.08em;color:var(--ac)}
   .game p{font-size:15.5px;color:#C9D1E3;margin-bottom:16px}
-  .gfoot{margin-top:auto}
   .stores{display:flex;gap:8px;flex-wrap:wrap}
   .stores a,.stores span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;padding:9px 16px;min-height:44px;border-radius:12px}
   .stores a{background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
@@ -286,17 +298,20 @@
   .gmore li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--ac);margin-top:9px}
   .gmore .plink{display:inline-block;font-weight:800;font-size:14.5px;color:#fff;border-bottom:3px solid var(--yellow);padding:4px 0}
   .gmore .plink:hover{color:var(--yellow)}
-  /* 다음 게임 자리(6번째 칸) */
-  .game.next{background:transparent;border:1.5px dashed rgba(255,255,255,.2);align-items:center;justify-content:center;text-align:center;padding:28px;gap:14px}
-  .game.next:hover{transform:none;border-color:rgba(255,255,255,.2)}
-  .game.next img{width:150px;height:auto;opacity:.95}
-  .game.next p{margin:0;font-weight:800;font-size:17px;color:#fff}
-  @media (max-width:1060px){.games{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:640px){
-    .games{grid-template-columns:1fr;grid-auto-rows:auto;gap:18px}
-    .game.next{flex-direction:row;padding:18px 20px}
-    .game.next img{width:84px}
-    .gbody{padding:18px 18px 20px}
+  /* 새 게임 안내: 목록과 구분되는 점선 띠(한 줄 전체) */
+  .gnext{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px;padding:16px 24px;border:1.5px dashed rgba(255,255,255,.2);border-radius:22px;text-align:center}
+  .gnext img{width:96px;height:auto;opacity:.95}
+  .gnext p{margin:0;font-weight:800;font-size:17px;color:#fff}
+  @media (max-width:900px){.gbody{grid-template-columns:minmax(0,1fr);gap:16px;padding:2px 18px 20px}}
+  @media (max-width:600px){.gname{flex-direction:column;align-items:flex-start;gap:7px}.gname .badge{margin-left:0}}
+  @media (max-width:400px){
+    .ghead{gap:12px;padding:14px 14px}
+    .game .gi{width:54px;height:54px;border-radius:14px}
+    .gname b{font-size:17px}
+    .garr{width:34px;height:34px}
+    .gbody{padding:2px 14px 18px}
+    .gnext{gap:12px;padding:14px 16px}
+    .gnext img{width:76px}
   }
 
   .fslogan{font-weight:700;font-size:15px;color:#C9D1E3;margin:18px 0 6px}
@@ -590,72 +605,72 @@
       </div>
       <!-- 검색 로봇용 한국어 사본: 자바스크립트를 안 읽는 로봇도 내용을 보게 render() 결과를 미리 넣어 둠. 화면에서는 render()가 바로 덮어쓴다. GAMES·CONTENTS·FAQ 배열을 바꾸면 이 사본도 같이 갱신. -->
       <div class="games" id="gameList">
-    <article class="game reveal in" style="--ac:#FF6B6B">
-      <div class="gshot"><span class="badge live">출시</span>
-        <img src="images/projects/dotzombies.webp" alt="도트 좀비: 10분 생존 플레이 화면" width="720" height="450" loading="lazy"></div>
-      <div class="gbody">
-        <div class="gtitle"><img class="gi" src="images/games/dotzombies.webp" alt="도트 좀비: 10분 생존 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🧟</div>'"><h3>도트 좀비: 10분 생존</h3></div>
+    <article class="game" style="--ac:#FF6B6B">
+      <h3><button class="ghead" type="button" id="gh0" aria-expanded="false" aria-controls="gp0"><img class="gi" src="images/games/dotzombies.webp" alt="도트 좀비: 10분 생존 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🧟</span>'"><span class="gname"><b>도트 좀비: 10분 생존</b><span class="badge live">출시</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp0" role="region" aria-labelledby="gh0"><div class="gpin"><div class="gbody">
+        <div class="gshot"><img src="images/projects/dotzombies.webp" alt="도트 좀비: 10분 생존 플레이 화면" width="720" height="450" loading="lazy"></div>
+        <div class="ginfo"><h4>도트 좀비: 10분 생존</h4>
         <div class="genre"><b>GAME</b> · 픽셀 생존 액션 · Android</div><p>헬기에서 좀비 속으로 낙하! 무기를 합체하며 10분을 버티는 도트 생존 액션.</p>
-        <div class="gfoot"><div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.dotzombies" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>Google Play에서 보기</a></div>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.dotzombies" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>Google Play에서 보기</a></div>
         
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>헬기에서 낙하해 몰려오는 좀비를 상대하는 생존 액션</li><li>같은 무기를 합체해 더 강한 무기로</li><li>Google Play 게임즈 로그인 시 진행 기록 클라우드 저장</li></ul>
           <a class="plink" href="privacy/dotzombies.html">이 게임의 개인정보처리방침 →</a>
-        </details></div></div>
+        </details></div></div></div></div>
     </article>
-    <article class="game reveal in" style="--ac:#F4A261">
-      <div class="gshot"><span class="badge live">해외 출시</span>
-        <img src="images/projects/hanjan.webp" alt="A Glass of Time: Bartender 플레이 화면" width="720" height="450" loading="lazy"></div>
-      <div class="gbody">
-        <div class="gtitle"><img class="gi" src="images/games/hanjan.webp" alt="A Glass of Time: Bartender 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🍸</div>'"><h3>A Glass of Time: Bartender</h3></div>
+    <article class="game" style="--ac:#F4A261">
+      <h3><button class="ghead" type="button" id="gh1" aria-expanded="false" aria-controls="gp1"><img class="gi" src="images/games/hanjan.webp" alt="A Glass of Time: Bartender 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🍸</span>'"><span class="gname"><b>A Glass of Time: Bartender</b><span class="badge live">해외 출시</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp1" role="region" aria-labelledby="gh1"><div class="gpin"><div class="gbody">
+        <div class="gshot"><img src="images/projects/hanjan.webp" alt="A Glass of Time: Bartender 플레이 화면" width="720" height="450" loading="lazy"></div>
+        <div class="ginfo"><h4>A Glass of Time: Bartender</h4>
         <div class="genre"><b>GAME</b> · 픽셀 바텐더 타이쿤 · Android</div><p>주문을 받고, 따르고, 흔들고, 내어 주세요. 픽셀 아트 바텐더 타이쿤.</p>
-        <div class="gfoot"><div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.hanjan" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>Google Play에서 보기</a></div>
+        <div class="stores"><a href="https://play.google.com/store/apps/details?id=ymh.hanjan" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>Google Play에서 보기</a></div>
         <p class="gnote">국내 Google Play에는 출시되지 않았어요. 해외 스토어에서만 받을 수 있어요.</p>
         <details class="gmore"><summary>자세히 보기</summary>
           
           <a class="plink" href="privacy/hanjan.html">이 게임의 개인정보처리방침 →</a>
-        </details></div></div>
+        </details></div></div></div></div>
     </article>
-    <article class="game reveal in" style="--ac:#8CE99A">
-      <div class="gshot"><span class="badge soon">출시 예정</span>
-        <img src="images/projects/threestarguard.webp" alt="별 셋 수비대: 합성 타워 디펜스 플레이 화면" width="720" height="450" loading="lazy"></div>
-      <div class="gbody">
-        <div class="gtitle"><img class="gi" src="images/games/threestarguard.webp" alt="별 셋 수비대: 합성 타워 디펜스 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⭐</div>'"><h3>별 셋 수비대: 합성 타워 디펜스</h3></div>
+    <article class="game" style="--ac:#8CE99A">
+      <h3><button class="ghead" type="button" id="gh2" aria-expanded="false" aria-controls="gp2"><img class="gi" src="images/games/threestarguard.webp" alt="별 셋 수비대: 합성 타워 디펜스 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⭐</span>'"><span class="gname"><b>별 셋 수비대: 합성 타워 디펜스</b><span class="badge soon">출시 예정</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp2" role="region" aria-labelledby="gh2"><div class="gpin"><div class="gbody">
+        <div class="gshot"><img src="images/projects/threestarguard.webp" alt="별 셋 수비대: 합성 타워 디펜스 플레이 화면" width="720" height="450" loading="lazy"></div>
+        <div class="ginfo"><h4>별 셋 수비대: 합성 타워 디펜스</h4>
         <div class="genre"><b>GAME</b> · 전략 디펜스 · Android</div><p>귀여운 영웅을 모아 합치고 배치해 몰려오는 몬스터를 막는 전략 디펜스 게임!</p>
-        <div class="gfoot"><div class="stores"><span>곧 출시</span></div>
+        <div class="stores"><span>곧 출시</span></div>
         
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>같은 영웅 셋을 합쳐 ★2, ★3으로 승급</li><li>원소·직업 시너지로 나만의 덱 완성</li><li>10개 챕터 100 스테이지, 무한 모드와 일일 도전</li></ul>
           <a class="plink" href="privacy/threestarguard.html">이 게임의 개인정보처리방침 →</a>
-        </details></div></div>
+        </details></div></div></div></div>
     </article>
-    <article class="game reveal in" style="--ac:#B197FC">
-      <div class="gshot"><span class="badge soon">출시 예정</span>
-        <img src="images/projects/linemercs.webp" alt="한 줄 용병단: 줄 세우기 전략 RPG 플레이 화면" width="720" height="450" loading="lazy"></div>
-      <div class="gbody">
-        <div class="gtitle"><img class="gi" src="images/games/linemercs.webp" alt="한 줄 용병단: 줄 세우기 전략 RPG 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⚔️</div>'"><h3>한 줄 용병단: 줄 세우기 전략 RPG</h3></div>
+    <article class="game" style="--ac:#B197FC">
+      <h3><button class="ghead" type="button" id="gh3" aria-expanded="false" aria-controls="gp3"><img class="gi" src="images/games/linemercs.webp" alt="한 줄 용병단: 줄 세우기 전략 RPG 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⚔️</span>'"><span class="gname"><b>한 줄 용병단: 줄 세우기 전략 RPG</b><span class="badge soon">출시 예정</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp3" role="region" aria-labelledby="gh3"><div class="gpin"><div class="gbody">
+        <div class="gshot"><img src="images/projects/linemercs.webp" alt="한 줄 용병단: 줄 세우기 전략 RPG 플레이 화면" width="720" height="450" loading="lazy"></div>
+        <div class="ginfo"><h4>한 줄 용병단: 줄 세우기 전략 RPG</h4>
         <div class="genre"><b>GAME</b> · 전략 자동 전투 로그라이트 · Android</div><p>용병을 한 줄로 세우고 순서를 바꿔 싸우는 전략 자동 전투 로그라이트!</p>
-        <div class="gfoot"><div class="stores"><span>곧 출시</span></div>
+        <div class="stores"><span>곧 출시</span></div>
         
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>10종 용병, 1~4번 자리마다 다른 기술</li><li>전투 중 카드를 끌어 자리 바꾸기</li><li>12개 지역 41장, 매 판 달라지는 유물과 던전</li></ul>
           <a class="plink" href="privacy/linemercs.html">이 게임의 개인정보처리방침 →</a>
-        </details></div></div>
+        </details></div></div></div></div>
     </article>
-    <article class="game reveal in" style="--ac:#66D9E8">
-      <div class="gshot iconart" style="--img:url(images/games/shattermine.webp)"><span class="badge dev">개발 중</span>
-        <img src="images/games/shattermine.webp" alt="" width="256" height="256" loading="lazy"><span class="gtag">게임 아이콘 · 플레이 화면 준비 중</span></div>
-      <div class="gbody">
-        <div class="gtitle"><img class="gi" src="images/games/shattermine.webp" alt="와장창 광산: 돌 깨기 키우기 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⛏️</div>'"><h3>와장창 광산: 돌 깨기 키우기</h3></div>
+    <article class="game" style="--ac:#66D9E8">
+      <h3><button class="ghead" type="button" id="gh4" aria-expanded="false" aria-controls="gp4"><img class="gi" src="images/games/shattermine.webp" alt="와장창 광산: 돌 깨기 키우기 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>⛏️</span>'"><span class="gname"><b>와장창 광산: 돌 깨기 키우기</b><span class="badge dev">개발 중</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp4" role="region" aria-labelledby="gh4"><div class="gpin"><div class="gbody">
+        <div class="gshot iconart" style="--img:url(images/games/shattermine.webp)"><img src="images/games/shattermine.webp" alt="" width="256" height="256" loading="lazy"><span class="gtag">게임 아이콘 · 플레이 화면 준비 중</span></div>
+        <div class="ginfo"><h4>와장창 광산: 돌 깨기 키우기</h4>
         <div class="genre"><b>GAME</b> · 캐주얼 채굴 성장 · Android</div><p>돌을 두드려 와장창! 캔 자원으로 곡괭이와 스킬을 키워 더 깊이 내려가는 돌 깨기 성장 게임.</p>
-        <div class="gfoot"><div class="stores"><span>곧 출시</span></div>
+        <div class="stores"><span>곧 출시</span></div>
         
         <details class="gmore"><summary>자세히 보기</summary>
           <ul><li>탭하거나 문질러 돌 깨기, 약점을 맞히면 콤보와 피버</li><li>225칸 스킬 트리와 곡괭이 8종으로 성장</li><li>환생과 유물 강화로 더 깊은 광산에 도전</li></ul>
           <a class="plink" href="privacy/shattermine.html">이 게임의 개인정보처리방침 →</a>
-        </details></div></div>
+        </details></div></div></div></div>
     </article>
-    <div class="game next reveal in"><img src="images/cat.png" alt="" width="700" height="461" loading="lazy"><p>새 게임도 곧 나와요.</p></div></div>
+    <div class="gnext"><img src="images/cat.png" alt="" width="700" height="461" loading="lazy"><p>새 게임도 곧 나와요.</p></div></div>
     </div>
   </section>
 
@@ -761,7 +776,8 @@
    note     : 스토어 버튼 아래 안내 문구 {ko,en} (선택)
    ※ 실제로 출시된 게임만 "live"로 바꿔 주세요.
    ========================================================= */
-/* shot: 카드 위쪽 실제 플레이 화면(16:10, images/projects/). 없으면 아이콘을 흐리게 깐 그림으로 대신함 — 없는 플레이 화면을 만들어 넣지 않는다.
+/* 목록: GAMES에 항목을 넣으면 자동으로 한 줄이 생기고(상태 순 정렬), 누르면 아래 정보가 펼쳐진다.
+   shot: 펼쳤을 때 위쪽 실제 플레이 화면(16:10, images/projects/). 없으면 아이콘을 흐리게 깐 그림으로 대신함 — 없는 플레이 화면을 만들어 넣지 않는다.
    accent: 카드 아래 선·장르 글자 등에 쓰는 게임별 포인트 색 */
 const GAMES = [
   { title:{ko:"도트 좀비: 10분 생존", en:"Dot Zombies: 10-Min Survival"},
@@ -857,33 +873,36 @@ try{ lang = localStorage.getItem("dyo_lang") || ((navigator.language||"ko").star
 const ST={ko:{live:"출시",soon:"출시 예정",dev:"개발 중",play:"Google Play에서 보기",none:"곧 출시",more:"교보문고에서 보기 →",ready:"준비 중",menuOpen:"메뉴 열기",menuClose:"메뉴 닫기",langLabel:"Switch to English",detail:"자세히 보기",gpriv:"이 게임의 개인정보처리방침",next:"새 게임도 곧 나와요.",shot:"플레이 화면",iconimg:"게임 아이콘 · 플레이 화면 준비 중"},
           en:{live:"Out now",soon:"Coming soon",dev:"In development",play:"Get it on Google Play",none:"Coming soon",more:"View on Kyobo →",ready:"Coming soon",menuOpen:"Open menu",menuClose:"Close menu",langLabel:"한국어로 보기",detail:"Details",gpriv:"Privacy policy for this game",next:"New games are on the way.",shot:"gameplay",iconimg:"Game icon · gameplay coming soon"}};
 const ORDER={live:0,soon:1,dev:2};
+let openGame=-1; /* 지금 펼친 게임(정렬된 목록 순번), -1이면 모두 접힘 */
 
 document.querySelectorAll("[data-en]").forEach(n=>n.dataset.ko=n.innerHTML);
 document.querySelectorAll("[data-en-alt]").forEach(n=>n.dataset.koAlt=n.alt);
 
 function iconHtml(g,lang){
   return g.icon
-    ? `<img class="gi" src="${g.icon}" alt="${g.title[lang]}${lang==="ko"?" 아이콘":" icon"}" width="112" height="112" loading="lazy" onerror="this.outerHTML='<div class=&quot;gi&quot; aria-hidden=&quot;true&quot;>${g.emoji}</div>'">`
-    : `<div class="gi" aria-hidden="true">${g.emoji}</div>`;
+    ? `<img class="gi" src="${g.icon}" alt="${g.title[lang]}${lang==="ko"?" 아이콘":" icon"}" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>${g.emoji}</span>'">`
+    : `<span class="gi" aria-hidden="true">${g.emoji}</span>`;
 }
 function render(){
   const t=ST[lang];
   const list=[...GAMES].sort((a,b)=>(ORDER[a.status]??9)-(ORDER[b.status]??9));
-  document.getElementById("gameList").innerHTML=list.map(g=>`
-    <article class="game reveal in" style="--ac:${g.accent||"#FFD43B"}">
-      <div class="gshot${g.shot?"":" iconart"}"${g.shot?"":` style="--img:url(${g.icon})"`}><span class="badge ${g.status}">${(g.badge&&g.badge[lang])||t[g.status]}</span>
-        ${g.shot?`<img src="${g.shot}" alt="${g.title[lang]} ${t.shot}" width="720" height="450" loading="lazy">`:`<img src="${g.icon}" alt="" width="256" height="256" loading="lazy"><span class="gtag">${t.iconimg}</span>`}</div>
-      <div class="gbody">
-        <div class="gtitle">${iconHtml(g,lang)}<h3>${g.title[lang]}</h3></div>
+  document.getElementById("gameList").innerHTML=list.map((g,i)=>{
+    const open=i===openGame;
+    return `
+    <article class="game${open?" open":""}" style="--ac:${g.accent||"#FFD43B"}">
+      <h3><button class="ghead" type="button" id="gh${i}" aria-expanded="${open}" aria-controls="gp${i}">${iconHtml(g,lang)}<span class="gname"><b>${g.title[lang]}</b><span class="badge ${g.status}">${(g.badge&&g.badge[lang])||t[g.status]}</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp${i}" role="region" aria-labelledby="gh${i}"><div class="gpin"><div class="gbody">
+        <div class="gshot${g.shot?"":" iconart"}"${g.shot?"":` style="--img:url(${g.icon})"`}>${g.shot?`<img src="${g.shot}" alt="${g.title[lang]} ${t.shot}" width="720" height="450" loading="lazy">`:`<img src="${g.icon}" alt="" width="256" height="256" loading="lazy"><span class="gtag">${t.iconimg}</span>`}</div>
+        <div class="ginfo"><h4>${g.title[lang]}</h4>
         <div class="genre"><b>GAME</b> · ${g.genre[lang]} · ${g.platform||"Android"}</div><p>${g.desc[lang]}</p>
-        <div class="gfoot"><div class="stores">${g.play?`<a href="${g.play}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>${t.play}</a>`:`<span>${t.none}</span>`}</div>
+        <div class="stores">${g.play?`<a href="${g.play}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>${t.play}</a>`:`<span>${t.none}</span>`}</div>
         ${g.note&&g.note[lang]?`<p class="gnote">${g.note[lang]}</p>`:""}
         ${(g.features||g.privacy)?`<details class="gmore"><summary>${t.detail}</summary>
           ${g.features?`<ul>${g.features[lang].map(f=>`<li>${f}</li>`).join("")}</ul>`:""}
           ${g.privacy?`<a class="plink" href="${g.privacy}${lang==="en"?"?lang=en":""}">${t.gpriv} →</a>`:""}
-        </details>`:""}</div></div>
-    </article>`).join("")+`
-    <div class="game next reveal in"><img src="images/cat.png" alt="" width="700" height="461" loading="lazy"><p>${t.next}</p></div>`;
+        </details>`:""}</div></div></div></div>
+    </article>`}).join("")+`
+    <div class="gnext"><img src="images/cat.png" alt="" width="700" height="461" loading="lazy"><p>${t.next}</p></div>`;
   document.getElementById("contentList").innerHTML=CONTENTS.map(c=>{
     const name=`${c.cover?`<img src="${c.cover}" alt="" loading="lazy">`:`<i aria-hidden="true">${c.emoji}</i>`}${c.title[lang]}`;
     return `<li>${c.link?`<a href="${c.link}" target="_blank" rel="noopener" title="${c.desc[lang]}">${name}</a>`:`<span title="${c.desc[lang]}">${name} <em>(${t.ready})</em></span>`}</li>`}).join("");
@@ -916,6 +935,18 @@ menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(fal
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
 document.addEventListener("click",e=>{if(menu.classList.contains("open")&&!e.target.closest(".nav-in"))setMenu(false)});
 matchMedia("(min-width:901px)").addEventListener("change",e=>{if(e.matches)setMenu(false)});
+/* 게임 목록 펼치기: 한 번에 하나만. 위쪽 게임이 접히며 줄어든 높이만큼만 스크롤을 보정해 누른 줄이 화면에서 밀리지 않게 한다(사용자 스크롤은 건드리지 않음). */
+document.getElementById("gameList").addEventListener("click",e=>{
+  const btn=e.target.closest(".ghead");if(!btn)return;
+  const items=[...document.querySelectorAll("#gameList .game")];
+  const card=btn.closest(".game"),i=items.indexOf(card);
+  openGame=openGame===i?-1:i;
+  const above=()=>items.slice(0,i).reduce((sum,c)=>sum+c.getBoundingClientRect().height,0);
+  let prev=above();
+  items.forEach((c,k)=>{const on=k===openGame;c.classList.toggle("open",on);c.querySelector(".ghead").setAttribute("aria-expanded",on)});
+  const until=performance.now()+450;
+  (function hold(){const cur=above();if(cur!==prev){window.scrollBy(0,cur-prev);prev=cur}if(performance.now()<until)requestAnimationFrame(hold)})();
+});
 document.getElementById("yr").textContent=new Date().getFullYear();
 applyLang();
 if("IntersectionObserver" in window){
