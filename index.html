@@ -118,6 +118,8 @@
   @media (max-width:400px){
     .nav{padding:0 16px}
     .nav .brand{font-size:18px;gap:8px}
+    .kicker{letter-spacing:.06em;gap:10px}
+    .kicker::before{width:18px}
     .menu{left:16px;right:16px}
     /* 320 폭: 줄바꿈이 안 되는 이메일 버튼(최소 257px)+문의 박스 좌우 여백 28px이 본문 폭(276px)을 넘어 페이지 전체가 가로로 넘쳤음.
        359px 이하에서만 적용해 360 이상 화면은 그대로 둔다. */
@@ -143,39 +145,31 @@
   .on-dark .btn-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
   .on-dark .btn-white:hover{background:rgba(255,255,255,.08)}
 
-  /* ---------- Hero ---------- */
-  .hero{background:var(--navy);color:#C9D1E3;padding:148px 0 0;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
-  .hero-text{padding-bottom:96px}
-  .tag{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:#fff;margin-bottom:22px}
-  .tag i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:block}
-  .slogan{font-weight:800;font-size:clamp(36px,5vw,62px);line-height:1.18;color:#fff;letter-spacing:-.03em;margin-bottom:20px;word-break:keep-all}
+  /* ---------- Hero (2026-12 리디자인: 움직임·점 무늬·알약 라벨 없음) ---------- */
+  .hero{background:var(--navy);color:#C9D1E3;padding:136px 0 0;position:relative;overflow:hidden}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+  .hero-text{position:relative;padding-bottom:72px}
+  .kicker{display:flex;align-items:center;gap:12px;font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:22px}
+  .kicker::before{content:"";width:28px;height:2px;background:var(--yellow)}
+  .slogan{font-weight:800;font-size:clamp(36px,5vw,60px);line-height:1.16;color:#fff;letter-spacing:-.03em;margin-bottom:22px;word-break:keep-all}
   html[lang=en] .slogan{font-family:var(--round);font-weight:700;letter-spacing:-.01em;line-height:1.08}
-  .hero .desc{color:#DDE3EE}
-  .hero .sub2{font-weight:800;font-size:16px;color:var(--yellow);margin:-16px 0 28px}
   .slogan em{font-style:normal;color:var(--yellow)}
-  .hero .sub{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:#fff;margin-bottom:14px;letter-spacing:-.02em}
-  .hero .desc{font-size:clamp(16px,1.6vw,18px);max-width:520px;margin-bottom:32px}
-  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
-  .areas{display:flex;gap:8px;flex-wrap:wrap;list-style:none}
-  .areas li{font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.08em;color:var(--yellow);border:1.5px solid rgba(255,212,59,.45);border-radius:999px;padding:5px 13px}
-  .hero-cat{position:relative;align-self:end;display:flex;justify-content:center}
-  .hero-cat::before{content:"";position:absolute;bottom:-38%;left:50%;width:min(560px,110%);aspect-ratio:1;transform:translateX(-50%);background:var(--yellow);border-radius:50%}
-  .hero-cat img{position:relative;width:100%;max-width:500px;animation:peek 4.5s ease-in-out infinite;transform-origin:bottom center}
-  @keyframes peek{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(-1.2deg)}}
-  .bubble{white-space:nowrap;position:absolute;top:-16%;left:-6%;z-index:2;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:9px 16px;font-weight:800;font-size:17px;color:var(--navy);box-shadow:0 4px 0 #000;animation:pop 4.5s ease-in-out infinite}
-  .bubble::after{content:"";position:absolute;bottom:-9px;right:30px;width:16px;height:16px;background:#fff;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
-  @keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .hero .desc{font-size:clamp(16px,1.6vw,18px);max-width:500px;margin-bottom:10px;color:#DDE3EE}
+  .hero .sub2{font-weight:800;font-size:16px;color:var(--yellow);margin:0 0 30px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .btn{border-radius:10px}
+  /* 오른쪽: 고양이(움직이지 않음). 노란 바닥 띠 위에 앉아 있음 */
+  .hero-cat{position:relative;align-self:end;justify-self:center;width:100%;max-width:470px;padding-top:58px;margin-bottom:-2px}
+  .hero-cat img{width:100%;height:auto;display:block}
+  .bubble{white-space:nowrap;position:absolute;top:0;left:4%;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:8px 14px;font-weight:800;font-size:15px;color:var(--navy);box-shadow:0 3px 0 #000}
+  .bubble::after{content:"";position:absolute;bottom:-9px;right:40px;width:14px;height:14px;background:#fff;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
   @media (max-width:900px){
-    .hero{padding-top:112px}
-    .hero .wrap{grid-template-columns:1fr;gap:0}
-    .hero-cat{order:-1;margin-bottom:8px;padding-top:46px}
-    .hero-cat::before{display:none}
-    .hero-cat img{max-width:210px}
-    .bubble{font-size:15px;top:0;left:max(10px,calc(50% - 160px));padding:7px 12px}
-    .bubble::after{right:auto;left:42px}
-    .hero-text{padding-bottom:64px;text-align:left}
+    .hero{padding-top:108px}
+    .hero .wrap{grid-template-columns:1fr;gap:8px}
+    .hero-text{padding-bottom:0}
+    .hero-cat{max-width:250px;justify-self:end;padding-top:56px;margin:12px -6px -2px 0}
+    .bubble{font-size:14px;padding:7px 12px;top:0;left:auto;right:30%}
+    .bubble::after{right:22px}
   }
   .hero-floor{height:14px;background:var(--yellow)}
 
@@ -343,15 +337,14 @@
   <section class="hero on-dark" style="padding-bottom:0" id="main">
     <div class="wrap">
       <div class="hero-text">
-        <span class="tag"><i></i><span>Independent Creative Studio</span></span>
+        <p class="kicker">Independent Creative Studio</p>
         <h1 class="slogan" data-en="A Studio That Turns<br><em>Ideas into Reality.</em>">아이디어를<br><em>현실로</em> 만드는 스튜디오.</h1>
         <p class="desc" data-en="Games, software and hardware — we plan and build the ideas we come up with, and make them real.">게임, 소프트웨어, 하드웨어까지. 떠오른 아이디어를 직접 기획하고 개발하며 현실로 만듭니다.</p>
         <p class="sub2" data-en="We keep making fun things.">재미있는 걸 꾸준히 만듭니다.</p>
         <div class="ctas">
-          <a href="#games" class="btn btn-yellow" data-en="See projects →">프로젝트 보기 →</a>
+          <a href="#games" class="btn btn-yellow" data-en="See our games →">게임 보기 →</a>
           <a href="#about" class="btn btn-white" data-en="About the studio">스튜디오 소개</a>
         </div>
-        <ul class="areas" aria-label="사업 분야"><li>GAME</li><li>SOFTWARE</li><li>HARDWARE</li></ul>
       </div>
       <div class="hero-cat">
         <div class="bubble" data-en="New Idea Discovered ✨💡">새로운 아이디어 발견 ✨💡</div>
