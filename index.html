@@ -665,6 +665,19 @@
           <a class="plink" href="privacy/shattermine.html">이 게임의 개인정보처리방침 →</a>
         </details></div></div></div></div>
     </article>
+    <article class="game" style="--ac:#F08CAE">
+      <h3><button class="ghead" type="button" id="gh5" aria-expanded="false" aria-controls="gp5"><img class="gi" src="images/games/janhyang.webp" alt="잔향: 와인·커피·위스키 테이스팅 노트 아이콘" width="112" height="112" loading="lazy" onerror="this.outerHTML='<span class=&quot;gi&quot; aria-hidden=&quot;true&quot;>🍷</span>'"><span class="gname"><b>잔향: 와인·커피·위스키 테이스팅 노트</b><span class="badge dev">개발 중</span></span><span class="garr" aria-hidden="true"></span></button></h3>
+      <div class="gpanel" id="gp5" role="region" aria-labelledby="gh5"><div class="gpin"><div class="gbody">
+        <div class="gshot"><img src="images/projects/janhyang.webp" alt="잔향: 와인·커피·위스키 테이스팅 노트 앱 화면" width="720" height="450" loading="lazy"></div>
+        <div class="ginfo"><h4>잔향: 와인·커피·위스키 테이스팅 노트</h4>
+        <div class="genre"><b>APP</b> · 테이스팅 노트 앱 · Android</div><p>와인, 커피, 위스키를 마신 순간을 사진과 함께 기록하고 내 취향을 알아보세요.</p>
+        <div class="stores"><span>곧 출시</span></div>
+        
+        <details class="gmore"><summary>자세히 보기</summary>
+          <ul><li>와인·커피·위스키 세 가지 노트에 라벨 사진과 향·맛 기록</li><li>맛 그래프와 취향 분석으로 내 취향 한눈에</li><li>회원가입·광고 없이, 원하면 구글 드라이브 자동 백업</li></ul>
+          <a class="plink" href="privacy/janhyang.html">이 앱의 개인정보처리방침 →</a>
+        </details></div></div></div></div>
+    </article>
     <div class="gnext"><img src="images/cat.png" alt="" width="700" height="461" loading="lazy"><p>새 게임도 곧 나와요.</p></div></div>
     </div>
   </section>
@@ -773,7 +786,8 @@
    ========================================================= */
 /* 목록: GAMES에 항목을 넣으면 자동으로 한 줄이 생기고(상태 순 정렬), 누르면 아래 정보가 펼쳐진다.
    shot: 펼쳤을 때 위쪽 실제 플레이 화면(16:10, images/projects/). 없으면 아이콘을 흐리게 깐 그림으로 대신함 — 없는 플레이 화면을 만들어 넣지 않는다.
-   accent: 카드 아래 선·장르 글자 등에 쓰는 게임별 포인트 색 */
+   accent: 카드 아래 선·장르 글자 등에 쓰는 게임별 포인트 색
+   tag: 장르 앞 글자(없으면 GAME, 앱은 "APP") · shotAlt: 앱처럼 플레이 화면이 아닐 때 그림 설명 {ko,en} */
 const GAMES = [
   { title:{ko:"도트 좀비: 10분 생존", en:"Dot Zombies: 10-Min Survival"},
     genre:{ko:"픽셀 생존 액션", en:"Pixel survival action"},
@@ -829,7 +843,19 @@ const GAMES = [
     play:"",
     features:{ko:["탭하거나 문질러 돌 깨기, 약점을 맞히면 콤보와 피버","225칸 스킬 트리와 곡괭이 8종으로 성장","환생과 유물 강화로 더 깊은 광산에 도전"],
               en:["Tap or swipe to smash rocks — hit weak spots for combos and Fever","Grow with a 225-node skill tree and 8 pickaxes","Rebirth and upgrade relics to reach deeper mines"]},
-    privacy:"privacy/shattermine.html" }
+    privacy:"privacy/shattermine.html" },
+  { title:{ko:"잔향: 와인·커피·위스키 테이스팅 노트", en:"Janhyang: Tasting Notes"},
+    tag:"APP",
+    genre:{ko:"테이스팅 노트 앱", en:"Tasting notes app"},
+    desc:{ko:"와인, 커피, 위스키를 마신 순간을 사진과 함께 기록하고 내 취향을 알아보세요.",
+          en:"Log wine, coffee & whisky with photos, aromas and taste charts. Find your taste."},
+    status:"dev", emoji:"🍷",
+    icon:"images/games/janhyang.webp",
+    shot:"images/projects/janhyang.webp", shotAlt:{ko:"앱 화면", en:"app screens"}, accent:"#F08CAE",
+    play:"",
+    features:{ko:["와인·커피·위스키 세 가지 노트에 라벨 사진과 향·맛 기록","맛 그래프와 취향 분석으로 내 취향 한눈에","회원가입·광고 없이, 원하면 구글 드라이브 자동 백업"],
+              en:["Three notebooks for wine, coffee and whisky, with label photos, aromas and taste","Taste charts and stats show what you like at a glance","No sign-up, no ads, optional Google Drive auto backup"]},
+    privacy:"privacy/janhyang.html" }
 ];
 
 /* ▼ 책·콘텐츠 목록 (cover: 표지 이미지, 없으면 emoji / preview: 마우스를 올리면 넘어가는 북카드) */
@@ -865,8 +891,8 @@ const FAQ = [
 
 let lang="ko";
 try{ lang = localStorage.getItem("dyo_lang") || ((navigator.language||"ko").startsWith("ko") ? "ko" : "en"); }catch(e){}
-const ST={ko:{live:"출시",soon:"출시 예정",dev:"개발 중",play:"Google Play에서 보기",none:"곧 출시",more:"교보문고에서 보기 →",ready:"준비 중",menuOpen:"메뉴 열기",menuClose:"메뉴 닫기",langLabel:"Switch to English",detail:"자세히 보기",gpriv:"이 게임의 개인정보처리방침",next:"새 게임도 곧 나와요.",shot:"플레이 화면",iconimg:"게임 아이콘 · 플레이 화면 준비 중"},
-          en:{live:"Out now",soon:"Coming soon",dev:"In development",play:"Get it on Google Play",none:"Coming soon",more:"View on Kyobo →",ready:"Coming soon",menuOpen:"Open menu",menuClose:"Close menu",langLabel:"한국어로 보기",detail:"Details",gpriv:"Privacy policy for this game",next:"New games are on the way.",shot:"gameplay",iconimg:"Game icon · gameplay coming soon"}};
+const ST={ko:{live:"출시",soon:"출시 예정",dev:"개발 중",play:"Google Play에서 보기",none:"곧 출시",more:"교보문고에서 보기 →",ready:"준비 중",menuOpen:"메뉴 열기",menuClose:"메뉴 닫기",langLabel:"Switch to English",detail:"자세히 보기",gpriv:"이 게임의 개인정보처리방침",apriv:"이 앱의 개인정보처리방침",next:"새 게임도 곧 나와요.",shot:"플레이 화면",iconimg:"게임 아이콘 · 플레이 화면 준비 중"},
+          en:{live:"Out now",soon:"Coming soon",dev:"In development",play:"Get it on Google Play",none:"Coming soon",more:"View on Kyobo →",ready:"Coming soon",menuOpen:"Open menu",menuClose:"Close menu",langLabel:"한국어로 보기",detail:"Details",gpriv:"Privacy policy for this game",apriv:"Privacy policy for this app",next:"New games are on the way.",shot:"gameplay",iconimg:"Game icon · gameplay coming soon"}};
 const ORDER={live:0,soon:1,dev:2};
 let openGame=-1; /* 지금 펼친 게임(정렬된 목록 순번), -1이면 모두 접힘 */
 
@@ -887,14 +913,14 @@ function render(){
     <article class="game${open?" open":""}" style="--ac:${g.accent||"#FFD43B"}">
       <h3><button class="ghead" type="button" id="gh${i}" aria-expanded="${open}" aria-controls="gp${i}">${iconHtml(g,lang)}<span class="gname"><b>${g.title[lang]}</b><span class="badge ${g.status}">${(g.badge&&g.badge[lang])||t[g.status]}</span></span><span class="garr" aria-hidden="true"></span></button></h3>
       <div class="gpanel" id="gp${i}" role="region" aria-labelledby="gh${i}"><div class="gpin"><div class="gbody">
-        <div class="gshot${g.shot?"":" iconart"}"${g.shot?"":` style="--img:url(${g.icon})"`}>${g.shot?`<img src="${g.shot}" alt="${g.title[lang]} ${t.shot}" width="720" height="450" loading="lazy">`:`<img src="${g.icon}" alt="" width="256" height="256" loading="lazy"><span class="gtag">${t.iconimg}</span>`}</div>
+        <div class="gshot${g.shot?"":" iconart"}"${g.shot?"":` style="--img:url(${g.icon})"`}>${g.shot?`<img src="${g.shot}" alt="${g.title[lang]} ${g.shotAlt?g.shotAlt[lang]:t.shot}" width="720" height="450" loading="lazy">`:`<img src="${g.icon}" alt="" width="256" height="256" loading="lazy"><span class="gtag">${t.iconimg}</span>`}</div>
         <div class="ginfo"><h4>${g.title[lang]}</h4>
-        <div class="genre"><b>GAME</b> · ${g.genre[lang]} · ${g.platform||"Android"}</div><p>${g.desc[lang]}</p>
+        <div class="genre"><b>${g.tag||"GAME"}</b> · ${g.genre[lang]} · ${g.platform||"Android"}</div><p>${g.desc[lang]}</p>
         <div class="stores">${g.play?`<a href="${g.play}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2.8 14.4 13.2 4 23.2c-.4-.3-.6-.8-.6-1.3V4.1c0-.5.2-1 .6-1.3z" fill="#2196F3"/><path d="m17.8 9.6-3.4 3.6L4 2.8c.4-.3 1-.3 1.5 0z" fill="#4CAF50"/><path d="m17.8 16.8-12.3 7c-.5.3-1.1.2-1.5-.1l10.4-10.5z" fill="#F44336"/><path d="M21.2 11.6c.9.6.9 1.9 0 2.5l-3.4 2.7-3.4-3.6 3.4-3.6z" fill="#FFC107"/></svg>${t.play}</a>`:`<span>${t.none}</span>`}</div>
         ${g.note&&g.note[lang]?`<p class="gnote">${g.note[lang]}</p>`:""}
         ${(g.features||g.privacy)?`<details class="gmore"><summary>${t.detail}</summary>
           ${g.features?`<ul>${g.features[lang].map(f=>`<li>${f}</li>`).join("")}</ul>`:""}
-          ${g.privacy?`<a class="plink" href="${g.privacy}${lang==="en"?"?lang=en":""}">${t.gpriv} →</a>`:""}
+          ${g.privacy?`<a class="plink" href="${g.privacy}${lang==="en"?"?lang=en":""}">${g.tag==="APP"?t.apriv:t.gpriv} →</a>`:""}
         </details>`:""}</div></div></div></div>
     </article>`}).join("")+`
     <div class="gnext"><img src="images/cat.png" alt="" width="700" height="461" loading="lazy"><p>${t.next}</p></div>`;
