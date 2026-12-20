@@ -84,29 +84,40 @@
   .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--yellow);color:var(--navy);font-weight:800;padding:10px 16px;border-radius:999px}
   .skip:focus{top:12px}
 
-  /* ---------- Header ---------- */
-  header{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
-  .nav{pointer-events:auto;max-width:var(--max);margin:0 auto;padding:0 22px;position:relative}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border:2px solid var(--navy);border-radius:999px;padding:7px 8px 7px 10px;box-shadow:var(--shadow)}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--round);font-weight:700;font-size:21px;color:var(--navy);letter-spacing:.02em}
-  .brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--navy)}
-  .brand small{font-family:var(--sans);font-weight:700;font-size:14px;color:var(--muted);letter-spacing:0}
-  .menu{display:flex;gap:2px;list-style:none;font-weight:700;font-size:15px;color:var(--navy)}
-  .menu a{display:block;padding:9px 15px;border-radius:999px;transition:background .15s}
-  .menu a:hover{background:var(--yellow-soft)}
+  /* ---------- Header (2026-12 리디자인: 남색 바, 메뉴 아이콘, 노란 밑줄) ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,21,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{max-width:var(--max);margin:0 auto;padding:0 22px;position:relative}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--round);font-weight:700;font-size:21px;color:var(--yellow);letter-spacing:.02em}
+  .brand img{width:40px;height:40px;border-radius:50%;border:2px solid #000}
+  .brand small{font-family:var(--sans);font-weight:700;font-size:14px;color:#9AA6C2;letter-spacing:0}
+  .menu{display:flex;gap:4px;list-style:none;font-weight:700;font-size:15px;color:#DDE3EE}
+  .menu a{display:flex;align-items:center;gap:7px;padding:10px 14px;position:relative;transition:color .15s}
+  .menu a svg{width:18px;height:18px;flex:none;opacity:.85}
+  .menu a::before{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:2px;background:var(--yellow);transform:scaleX(0);transition:transform .18s}
+  .menu a:hover{color:var(--yellow)}
+  .menu a:hover::before{transform:scaleX(1)}
   .right{display:flex;align-items:center;gap:8px}
-  .lang{font:700 14px var(--sans);background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 15px;cursor:pointer;min-height:40px}
-  .lang:hover{background:var(--navy-3)}
-  .burger{display:none;background:var(--yellow);border:2px solid var(--navy);border-radius:50%;width:44px;height:44px;cursor:pointer}
+  .hsns{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#DDE3EE}
+  .hsns svg{width:22px;height:22px}
+  .hsns:hover{color:var(--yellow)}
+  .lang{font:700 14px var(--sans);background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:40px}
+  .lang:hover{border-color:var(--yellow);color:var(--yellow)}
+  .burger{display:none;background:var(--yellow);border:2px solid #000;border-radius:50%;width:44px;height:44px;cursor:pointer}
   .burger span{display:block;width:18px;height:2.5px;background:var(--navy);margin:3.5px auto;border-radius:2px;transition:transform .2s,opacity .2s}
   .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
   .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
   .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
   @media (max-width:900px){
     .brand small{display:none}
-    .menu{position:absolute;top:66px;left:22px;right:22px;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--navy);border-radius:var(--r);padding:8px;box-shadow:var(--shadow);display:none;max-height:calc(100vh - 100px);overflow-y:auto;animation:drop .18s ease-out}
+    .nav-in{height:64px}
+    .hsns{display:none}
+    .menu{position:absolute;top:70px;left:22px;right:22px;flex-direction:column;gap:2px;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:var(--r);padding:8px;box-shadow:var(--shadow);display:none;max-height:calc(100vh - 100px);overflow-y:auto;animation:drop .18s ease-out}
+    .menu a::before{display:none}
+    .menu a:hover{color:var(--navy)}
     .menu.open{display:flex}
-    .menu a{padding:14px 18px;font-size:17px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+    .menu a{padding:14px 18px;font-size:17px;border-radius:14px;display:flex;gap:10px;align-items:center}
+    .menu a span{flex:1}
     .menu a::after{content:"›" / "";font-size:22px;line-height:1;color:var(--gray)}
     .menu a:active{background:var(--yellow-soft)}
     html.menu-open{overflow:hidden}
@@ -118,8 +129,6 @@
   @media (max-width:400px){
     .nav{padding:0 16px}
     .nav .brand{font-size:18px;gap:8px}
-    .kicker{letter-spacing:.06em;gap:10px}
-    .kicker::before{width:18px}
     .menu{left:16px;right:16px}
     /* 320 폭: 줄바꿈이 안 되는 이메일 버튼(최소 257px)+문의 박스 좌우 여백 28px이 본문 폭(276px)을 넘어 페이지 전체가 가로로 넘쳤음.
        359px 이하에서만 적용해 360 이상 화면은 그대로 둔다. */
@@ -145,33 +154,36 @@
   .on-dark .btn-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
   .on-dark .btn-white:hover{background:rgba(255,255,255,.08)}
 
-  /* ---------- Hero (2026-12 리디자인: 움직임·점 무늬·알약 라벨 없음) ---------- */
-  .hero{background:var(--navy);color:#C9D1E3;padding:136px 0 0;position:relative;overflow:hidden}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
-  .hero-text{position:relative;padding-bottom:72px}
-  .kicker{display:flex;align-items:center;gap:12px;font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:22px}
-  .kicker::before{content:"";width:28px;height:2px;background:var(--yellow)}
-  .slogan{font-weight:800;font-size:clamp(36px,5vw,60px);line-height:1.16;color:#fff;letter-spacing:-.03em;margin-bottom:22px;word-break:keep-all}
+  /* ---------- Hero (2026-12 리디자인: 시안 기준. 큰 빼꼼 고양이(cat.png) + CSS/SVG 장식, 움직임 없음) ---------- */
+  .hero{background:var(--navy);color:#C9D1E3;padding:128px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:50%;bottom:-1px;width:min(1400px,160%);height:140px;transform:translateX(-50%);background:var(--navy-2);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.55}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:center}
+  .slogan{font-weight:800;font-size:clamp(38px,5vw,62px);line-height:1.16;color:#fff;letter-spacing:-.03em;margin-bottom:24px;word-break:keep-all}
   html[lang=en] .slogan{font-family:var(--round);font-weight:700;letter-spacing:-.01em;line-height:1.08}
   .slogan em{font-style:normal;color:var(--yellow)}
-  .hero .desc{font-size:clamp(16px,1.6vw,18px);max-width:500px;margin-bottom:10px;color:#DDE3EE}
-  .hero .sub2{font-weight:800;font-size:16px;color:var(--yellow);margin:0 0 30px}
-  .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .hero .btn{border-radius:10px}
-  /* 오른쪽: 고양이(움직이지 않음). 노란 바닥 띠 위에 앉아 있음 */
-  .hero-cat{position:relative;align-self:end;justify-self:center;width:100%;max-width:470px;padding-top:58px;margin-bottom:-2px}
-  .hero-cat img{width:100%;height:auto;display:block}
-  .bubble{white-space:nowrap;position:absolute;top:0;left:4%;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:8px 14px;font-weight:800;font-size:15px;color:var(--navy);box-shadow:0 3px 0 #000}
-  .bubble::after{content:"";position:absolute;bottom:-9px;right:40px;width:14px;height:14px;background:#fff;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
+  .hero .desc{font-size:clamp(16px,1.6vw,19px);max-width:520px;margin-bottom:34px;color:#DDE3EE}
+  .hero .btn{border-color:#000;box-shadow:0 4px 0 #000}
+  /* 오른쪽 그림: 고양이 + 장식(전부 같은 상자 안 % 위치라 화면 크기가 바뀌어도 함께 줄어듦) */
+  .hero-art{position:relative;width:100%;max-width:560px;justify-self:center;aspect-ratio:560/460}
+  .hero-art .glow{position:absolute;left:8%;right:8%;top:12%;bottom:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(59,91,170,.45),rgba(7,21,46,0))}
+  .hero-art .cat{position:absolute;left:11%;width:78%;bottom:9%}
+  .hero-art .desk{position:absolute;left:2%;right:2%;bottom:2%;height:11%;background:#1B3160;border:4px solid #050d1d;border-radius:16px;box-shadow:inset 0 5px 0 rgba(255,255,255,.08)}
+  .hero-art .deco{position:absolute;display:block}
+  .deco.pad{right:0;top:12%;width:22%;transform:rotate(12deg)}
+  .deco.code{left:-2%;top:40%;width:22%;transform:rotate(-8deg)}
+  .deco.block{right:-1%;top:40%;width:15%}
+  .deco.pcb{right:-2%;bottom:-3%;width:24%;transform:rotate(-8deg);z-index:1}
+  .deco.star{width:5%}
+  .deco.s1{left:6%;top:16%}.deco.s2{left:28%;top:4%;width:4%}.deco.s3{right:28%;top:10%;width:3.5%}.deco.s4{left:8%;bottom:10%;width:4%}
+  .bubble{white-space:nowrap;position:absolute;left:30%;top:4%;z-index:2;background:#fff;border:2.5px solid #000;border-radius:999px;padding:10px 20px;font-weight:800;font-size:17px;color:var(--navy);transform:rotate(-5deg)}
+  .bubble::after{content:"";position:absolute;bottom:-10px;left:32%;width:16px;height:16px;background:#fff;border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(45deg)}
   @media (max-width:900px){
-    .hero{padding-top:108px}
-    .hero .wrap{grid-template-columns:1fr;gap:8px}
-    .hero-text{padding-bottom:0}
-    .hero-cat{max-width:250px;justify-self:end;padding-top:56px;margin:12px -6px -2px 0}
-    .bubble{font-size:14px;padding:7px 12px;top:0;left:auto;right:30%}
-    .bubble::after{right:22px}
+    .hero{padding:100px 0 48px}
+    .hero .wrap{grid-template-columns:1fr;gap:28px}
+    .hero-art{max-width:440px}
+    .bubble{font-size:15px;padding:8px 15px}
   }
-  .hero-floor{height:14px;background:var(--yellow)}
+  @media (max-width:400px){.bubble{font-size:14px;padding:7px 12px;left:24%}}
 
   /* ---------- Sections ---------- */
   section{padding:96px 0}
@@ -321,11 +333,12 @@
     <a href="#top" class="brand"><img src="images/mark.png" alt="" width="40" height="40">DYODYODYO <small>됴됴됴</small></a>
     <div class="right">
       <ul class="menu" id="menu">
-        <li><a href="#business" data-en="What we do">사업분야</a></li>
-        <li><a href="#games" data-en="Projects">프로젝트</a></li>
-        <li><a href="#about" data-en="About">회사소개</a></li>
-        <li><a href="#support" data-en="Contact">문의</a></li>
+        <li><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-en="What we do">사업분야</span></a></li>
+        <li><a href="#games"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg><span data-en="Projects">프로젝트</span></a></li>
+        <li><a href="#about"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 12 4l8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-6h5v6"/></svg><span data-en="About">회사소개</span></a></li>
+        <li><a href="#support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-en="Contact">문의</span></a></li>
       </ul>
+      <a class="hsns" href="https://www.instagram.com/dyodyodyo_games/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
       <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
       <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
@@ -334,24 +347,29 @@
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero on-dark" style="padding-bottom:0" id="main">
+  <section class="hero on-dark" id="main">
     <div class="wrap">
       <div class="hero-text">
-        <p class="kicker">Independent Creative Studio</p>
         <h1 class="slogan" data-en="A Studio That Turns<br><em>Ideas into Reality.</em>">아이디어를<br><em>현실로</em> 만드는 스튜디오.</h1>
         <p class="desc" data-en="Games, software and hardware — we plan and build the ideas we come up with, and make them real.">게임, 소프트웨어, 하드웨어까지. 떠오른 아이디어를 직접 기획하고 개발하며 현실로 만듭니다.</p>
-        <p class="sub2" data-en="We keep making fun things.">재미있는 걸 꾸준히 만듭니다.</p>
-        <div class="ctas">
-          <a href="#games" class="btn btn-yellow" data-en="See our games →">게임 보기 →</a>
-          <a href="#about" class="btn btn-white" data-en="About the studio">스튜디오 소개</a>
-        </div>
+        <a href="#games" class="btn btn-yellow" data-en="See projects →">프로젝트 보기 →</a>
       </div>
-      <div class="hero-cat">
+      <!-- 오른쪽 그림: 고양이는 기존 cat.png, 주변 장식은 SVG로 직접 그림(움직이지 않음) -->
+      <div class="hero-art">
+        <span class="glow" aria-hidden="true"></span>
+        <svg class="deco star s1" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#FFD43B"/></svg>
+        <svg class="deco star s2" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#7C93D1"/></svg>
+        <svg class="deco star s3" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#FFD43B"/></svg>
+        <svg class="deco star s4" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10C6.4 8.6 9.2 5.6 10 0z" fill="#7C93D1"/></svg>
+        <svg class="deco pad" aria-hidden="true" viewBox="0 0 120 80"><path d="M30 8h60a26 26 0 0 1 26 26v8a28 28 0 0 1-50 17l-4-5h-4l-4 5A28 28 0 0 1 4 42v-8A26 26 0 0 1 30 8z" fill="#4C6EF5" stroke="#050d1d" stroke-width="5"/><path d="M32 26v20M22 36h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="28" r="6" fill="#FFD43B" stroke="#050d1d" stroke-width="3"/><circle cx="96" cy="40" r="6" fill="#FF8FA3" stroke="#050d1d" stroke-width="3"/><circle cx="72" cy="40" r="6" fill="#8CE99A" stroke="#050d1d" stroke-width="3"/></svg>
+        <svg class="deco code" aria-hidden="true" viewBox="0 0 120 96"><rect x="3" y="3" width="114" height="90" rx="12" fill="#1F3768" stroke="#050d1d" stroke-width="5"/><path d="M3 26h114" stroke="#050d1d" stroke-width="5"/><circle cx="18" cy="15" r="4.5" fill="#FF8FA3"/><circle cx="32" cy="15" r="4.5" fill="#FFD43B"/><circle cx="46" cy="15" r="4.5" fill="#8CE99A"/><path d="M42 48 28 60l14 12M78 48l14 12-14 12M66 44 54 78" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="deco block" aria-hidden="true" viewBox="0 0 100 108"><path d="M50 4 96 28v52L50 104 4 80V28z" fill="#FFD43B" stroke="#050d1d" stroke-width="5" stroke-linejoin="round"/><path d="M4 28l46 24 46-24M50 52v52" stroke="#050d1d" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M50 52 96 28v52L50 104z" fill="#E0AE00"/><path d="M50 4 96 28 50 52 4 28z" fill="#FFE680"/><path d="M4 28l46 24 46-24M50 52v52M50 4 96 28v52L50 104 4 80V28z" stroke="#050d1d" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>
+        <svg class="deco pcb" aria-hidden="true" viewBox="0 0 150 100"><rect x="4" y="4" width="142" height="92" rx="10" fill="#2F9E6E" stroke="#050d1d" stroke-width="5"/><rect x="52" y="30" width="44" height="40" rx="4" fill="#1A2235" stroke="#050d1d" stroke-width="3"/><path d="M58 30v-8M68 30v-8M78 30v-8M88 30v-8M58 70v8M68 70v8M78 70v8M88 70v8" stroke="#E9C46A" stroke-width="3.5" stroke-linecap="round"/><path d="M20 22h20v20M20 78h18l10-10M130 20h-18v24h-16M130 80h-20l-14-12" stroke="#BDE8CF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="22" r="4" fill="#E9C46A"/><circle cx="20" cy="78" r="4" fill="#E9C46A"/><circle cx="130" cy="20" r="4" fill="#E9C46A"/><circle cx="130" cy="80" r="4" fill="#E9C46A"/></svg>
+        <span class="desk" aria-hidden="true"></span>
+        <img class="cat" src="images/cat.png" alt="헤드폰을 쓴 됴됴됴 고양이 마스코트" data-en-alt="DYODYODYO cat mascot with headphones" width="700" height="461">
         <div class="bubble" data-en="New Idea Discovered ✨💡">새로운 아이디어 발견 ✨💡</div>
-        <img src="images/cat-laptop.webp" alt="노트북 앞에서 손을 흔드는 됴됴됴 고양이 마스코트" data-en-alt="DYODYODYO cat mascot waving from a laptop" width="900" height="575">
       </div>
     </div>
-    <div class="hero-floor"></div>
   </section>
 
   <!-- BUSINESS -->
