@@ -73,7 +73,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  body{font-family:var(--sans);color:var(--body);background:var(--navy);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;height:auto;display:block}
   button{font:inherit}
@@ -149,11 +149,7 @@
   .btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--navy)}
   .btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--navy)}
   .btn-yellow{background:var(--yellow);color:var(--navy)}
-  .btn-white{background:#fff;color:var(--navy)}
-  .btn-navy{background:var(--navy);color:#fff}
   .on-dark .btn{border-color:var(--yellow);box-shadow:0 4px 0 #000}
-  .on-dark .btn-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-  .on-dark .btn-white:hover{background:rgba(255,255,255,.08)}
 
   /* ---------- Hero (2026-12 리디자인: 시안 기준. 큰 빼꼼 고양이(cat.png) + CSS/SVG 장식, 움직임 없음) ---------- */
   .hero{background:var(--navy);color:#C9D1E3;padding:128px 0 72px;position:relative;overflow:hidden}
@@ -189,11 +185,10 @@
   /* ---------- Sections ---------- */
   section{padding:96px 0}
   .head{max-width:680px;margin:0 0 44px}
-  .head.center{text-align:center;margin:0 auto 48px}
   .eyebrow{display:inline-block;font-family:var(--round);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--navy);background:var(--yellow);padding:5px 14px;border-radius:999px;margin-bottom:14px}
   .head h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
   .head p{font-size:17px}
-  @media (max-width:640px){section{padding:72px 0}.head,.head.center{margin-bottom:32px}}
+  @media (max-width:640px){section{padding:72px 0}.head{margin-bottom:32px}}
 
   /* Business (2026-12 리디자인: 카드·아이콘 상자 대신 번호 + 구분선 목록) */
   /* ---------- 사업분야 (2026-12 리디자인: 남색 위 카드 3장, 위쪽 그림 + 아래 글. 높이 통일) ---------- */
@@ -246,7 +241,6 @@
   /* ---------- 프로젝트 (2026-12 리디자인: 남색 카드, 위쪽 큰 게임 화면 16:10, 카드 높이 통일) ---------- */
   #games{background:var(--navy);color:#C9D1E3}
   #games .head h2{color:#fff}
-  #games .head p{color:#B8C2D8}
   #games .eyebrow{display:flex;align-items:center;gap:12px;background:none;padding:0;border-radius:0;color:var(--yellow);font-family:var(--round);font-weight:600;font-size:14px;letter-spacing:.14em;margin-bottom:14px}
   #games .eyebrow::before{content:"";width:28px;height:2px;background:var(--yellow)}
   .games{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}
@@ -322,10 +316,10 @@
   #about .eyebrow::before{content:"";width:28px;height:2px;background:var(--yellow)}
   .about{display:grid;grid-template-columns:240px 1fr 300px;gap:44px;align-items:center}
   .about-logo{border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.16);max-width:240px}
-  .about h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:16px;color:#fff}
+  .about h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px;color:#fff}
   .about p{font-size:17px;margin-bottom:12px;color:#C9D1E3}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--navy-2);border:1.5px solid rgba(255,255,255,.12);border-radius:20px;padding:20px 10px 18px}
+  .stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--navy-2);border:1.5px solid rgba(255,255,255,.12);border-radius:22px;padding:20px 10px 18px}
   .stat svg{width:30px;height:30px;color:var(--yellow);margin-bottom:4px}
   .stat b{display:block;font-family:var(--round);font-size:48px;color:#fff;line-height:1;font-weight:700}
   .stat span{font-weight:700;font-size:15px;color:#C9D1E3}
@@ -397,7 +391,7 @@
   /* 자주 묻는 질문 */
   .faqwrap{max-width:880px}
   .faqwrap h2{color:#fff}
-  .faq details{background:var(--navy-2);border:1.5px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 20px;margin-bottom:12px}
+  .faq details{background:var(--navy-2);border:1.5px solid rgba(255,255,255,.12);border-radius:22px;padding:16px 20px;margin-bottom:12px}
   .faq details[open]{border-color:rgba(255,212,59,.5)}
   .faq summary{list-style:none;cursor:pointer;font-weight:800;font-size:16.5px;color:#fff;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:32px}
   .faq summary::-webkit-details-marker{display:none}
@@ -723,7 +717,7 @@
           <span class="eyebrow">SUPPORT</span>
           <h2 data-en="FAQ">자주 묻는 질문</h2>
         </div>
-        <div class="faq reveal" id="faq"><details><summary>게임 데이터는 어디에 저장되나요?</summary><p>게임마다 달라요. 「도트 좀비」는 Google Play 게임즈에 로그인하면 진행 기록이 구글 계정(클라우드)에도 저장돼서, 폰을 바꾸거나 다시 설치해도 같은 계정으로 이어서 할 수 있어요. 「A Glass of Time」은 진행 기록이 기기에만 저장되어 앱을 삭제하면 함께 지워져요.</p></details><details><summary>휴대폰을 바꿨는데 데이터가 안 보여요.</summary><p>「도트 좀비」는 새 기기에서 이전과 같은 구글 계정으로 Google Play 게임즈에 로그인했는지 확인해 주세요. 광고 제거 구매도 같은 계정이면 자동으로 복원돼요. 그래도 안 되면 게임 이름과 구글 계정 이메일을 적어 문의해 주세요.</p></details><details><summary>결제했는데 아이템이 들어오지 않았어요.</summary><p>게임을 완전히 종료한 뒤 다시 실행해 보세요. 그래도 안 되면 결제 영수증(주문 번호)과 함께 이메일로 문의해 주세요.</p></details><details><summary>버그는 어떻게 제보하나요?</summary><p>게임 이름, 기기 모델, 발생 상황을 적어 이메일로 보내주세요. 스크린샷이나 영상이 있으면 더 빨리 고칠 수 있어요.</p></details><details><summary>제휴나 협업은 어떻게 제안하나요?</summary><p>게임·콘텐츠 협업, 광고·마케팅 제휴 등 제안은 contact@dyodyodyo.com으로 보내 주세요. 회사(또는 이름), 제안 내용, 희망 일정을 함께 적어 주시면 검토 후 영업일 기준 2~3일 안에 답변드려요.</p></details><details><summary>개발 관련 문의도 받나요?</summary><p>게임, 앱, 하드웨어 개발과 관련된 문의도 이메일로 받고 있어요. 원하는 내용과 일정을 적어 보내 주시면 진행할 수 있는지 검토해 답변드려요.</p></details></div>
+        <div class="faq reveal" id="faq"><details><summary>게임 데이터는 어디에 저장되나요?</summary><p>게임마다 달라요. 「도트 좀비」는 Google Play 게임즈에 로그인하면 진행 기록이 구글 계정(클라우드)에도 저장돼서, 폰을 바꾸거나 다시 설치해도 같은 계정으로 이어서 할 수 있어요. 「A Glass of Time」은 진행 기록이 기기에만 저장되어 앱을 삭제하면 함께 지워져요.</p></details><details><summary>휴대폰을 바꿨는데 데이터가 안 보여요.</summary><p>「도트 좀비」는 새 기기에서 이전과 같은 구글 계정으로 Google Play 게임즈에 로그인했는지 확인해 주세요. 광고 제거 구매도 같은 계정이면 자동으로 복원돼요. 그래도 안 되면 게임 이름과 구글 계정 이메일을 적어 문의해 주세요.</p></details><details><summary>결제했는데 아이템이 들어오지 않았어요.</summary><p>게임을 완전히 종료한 뒤 다시 실행해 보세요. 그래도 안 되면 결제 영수증(주문 번호)과 함께 이메일로 문의해 주세요.</p></details><details><summary>버그는 어떻게 제보하나요?</summary><p>게임 이름, 기기 모델, 발생 상황을 적어 이메일로 보내주세요. 스크린샷이나 영상이 있으면 더 빨리 고칠 수 있어요.</p></details><details><summary>제휴나 협업은 어떻게 제안하나요?</summary><p>게임·콘텐츠 협업, 광고·마케팅 제휴 등 제안은 contact@dyodyodyo.com으로 보내 주세요. 회사(또는 이름), 제안 내용, 희망 일정을 함께 적어 주시면 검토 후 답변드려요.</p></details><details><summary>개발 관련 문의도 받나요?</summary><p>게임, 앱, 하드웨어 개발과 관련된 문의도 이메일로 받고 있어요. 원하는 내용과 일정을 적어 보내 주시면 진행할 수 있는지 검토해 답변드려요.</p></details></div>
       </div>
     </div>
   </section>
@@ -853,7 +847,7 @@ const FAQ = [
   {q:{ko:"버그는 어떻게 제보하나요?",en:"How do I report a bug?"},
    a:{ko:"게임 이름, 기기 모델, 발생 상황을 적어 이메일로 보내주세요. 스크린샷이나 영상이 있으면 더 빨리 고칠 수 있어요.",en:"Email us the game name, your device model and what happened. Screenshots or videos help a lot."}},
   {q:{ko:"제휴나 협업은 어떻게 제안하나요?",en:"How can I propose a partnership or collaboration?"},
-   a:{ko:"게임·콘텐츠 협업, 광고·마케팅 제휴 등 제안은 contact@dyodyodyo.com으로 보내 주세요. 회사(또는 이름), 제안 내용, 희망 일정을 함께 적어 주시면 검토 후 영업일 기준 2~3일 안에 답변드려요.",en:"Send game or content collaborations, ad and marketing partnerships and other proposals to contact@dyodyodyo.com. Include your company (or name), the proposal and your timeline, and we'll reply within 2–3 business days."}},
+   a:{ko:"게임·콘텐츠 협업, 광고·마케팅 제휴 등 제안은 contact@dyodyodyo.com으로 보내 주세요. 회사(또는 이름), 제안 내용, 희망 일정을 함께 적어 주시면 검토 후 답변드려요.",en:"Send game or content collaborations, ad and marketing partnerships and other proposals to contact@dyodyodyo.com. Include your company (or name), the proposal and your timeline. We'll get back to you after reviewing your inquiry."}},
   {q:{ko:"개발 관련 문의도 받나요?",en:"Do you take development inquiries?"},
    a:{ko:"게임, 앱, 하드웨어 개발과 관련된 문의도 이메일로 받고 있어요. 원하는 내용과 일정을 적어 보내 주시면 진행할 수 있는지 검토해 답변드려요.",en:"Yes, we welcome inquiries about game, app and hardware development by email. Tell us what you need and your timeline, and we'll review it and let you know whether we can help."}}
 ];
